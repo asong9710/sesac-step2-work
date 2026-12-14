@@ -34,6 +34,7 @@ def main() -> None:
             "movie_id": int(movie["id"]),
             "title": movie["title"],
             "release_date": movie["release_date"],
+            "release_month": int(movie["release_date"][5:7]),
             "genre_names": genre_names,
             "vote_average": float(movie["vote_average"]),
         }
@@ -56,6 +57,7 @@ def main() -> None:
         "movie_id",
         "title",
         "release_date",
+        "release_month",
         "genre_names",
         "vote_average",
     }
@@ -63,6 +65,7 @@ def main() -> None:
         "movie_id": int,
         "title": str,
         "release_date": str,
+        "release_month": int,
         "genre_names": list,
         "vote_average": float,
     }
