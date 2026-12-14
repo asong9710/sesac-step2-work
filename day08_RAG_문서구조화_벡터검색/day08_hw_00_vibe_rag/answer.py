@@ -34,8 +34,8 @@ def format_context(matches: list[dict]) -> str:
 
 
 def answer_question(question: str) -> str:
-    """질문에 가까운 상위 3개 청크만 근거로 답하고 원본 쪽을 표시합니다."""
-    matches = search_chunks(question, k=3)
+    """질문에 가까운 상위 5개 청크만 근거로 답하고 원본 쪽을 표시합니다."""
+    matches = search_chunks(question, k=5)
     if not matches:
         return "안내서에서 확인하지 못했습니다."
 

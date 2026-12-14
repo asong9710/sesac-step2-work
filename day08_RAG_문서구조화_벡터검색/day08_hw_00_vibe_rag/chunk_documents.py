@@ -54,8 +54,10 @@ def split_large_table(document: Document) -> list[Document]:
 
     header_lines = lines[: separator_index + 1]
     header_first_cell = _first_cell(lines[separator_index - 1])
+    column_count = len(lines[separator_index - 1].strip().strip("|").split("|"))
     category_rows = []
     rows_by_category = defaultdict(list)
+    previous_category = None
 
     for row in lines[separator_index + 1 :]:
         if not row.strip():
@@ -67,7 +69,24 @@ def split_large_table(document: Document) -> list[Document]:
         if category == header_first_cell:
             category_rows.append(row)
         else:
+            previous_rows = rows_by_category.get(previous_category, [])
+            country_table = re.search(r"<table\b.*?</table>", row, re.DOTALL)
+            if (
+                previous_category
+                and previous_category != category
+                and "WELL" in previous_category.upper()
+                and any("국가별 지원금" in previous_row for previous_row in previous_rows)
+                and country_table
+            ):
+                # Some parsed tables attach the WELL country table to the following
+                # program row. Keep that table with the WELL rows that introduce it.
+                support_cells = [previous_category, country_table.group()]
+                support_cells.extend([""] * (column_count - len(support_cells)))
+                previous_rows.append("| " + " | ".join(support_cells) + " |")
+                row = row[: country_table.start()] + row[country_table.end() :]
+
             rows_by_category[category].append(row)
+            previous_category = category
 
     if not rows_by_category:
         raise ValueError("긴 표에서 첫 열 기준의 데이터 행을 찾지 못했습니다.")
