@@ -6,6 +6,7 @@ from pathlib import Path
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
+import streamlit as st
 
 from embeddings import load_embeddings
 
@@ -60,6 +61,7 @@ def make_chunk_id(document: Document) -> str:
     return f"{DATASET_ID}:{digest}"
 
 
+@st.cache_resource
 def load_vector_store() -> Chroma:
     """Bekko 임베딩과 cosine 거리를 쓰는 로컬 Chroma 저장소를 엽니다."""
     return Chroma(

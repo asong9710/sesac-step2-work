@@ -3,6 +3,7 @@
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_upstage import ChatUpstage
+import streamlit as st
 
 from search_chunks import EVALUATION_QUESTIONS, search_chunks
 
@@ -24,6 +25,15 @@ PROMPT = ChatPromptTemplate.from_messages(
 )
 
 
+@st.cache_resource
+def load_llm() -> ChatUpstage:
+    """질문 사이에 재사용할 Solar 모델 클라이언트를 만듭니다."""
+    return ChatUpstage(
+        model="solar-mini-4-5",
+        base_url="https://api.upstage.ai/v1",
+    )
+
+
 def format_context(matches: list[dict]) -> str:
     """검색 결과 본문에 원본 쪽과 절 정보를 붙여 모델 컨텍스트를 만듭니다."""
     return "\n\n".join(
@@ -42,11 +52,7 @@ def answer_question(question: str) -> str:
     prompt_value = PROMPT.invoke(
         {"context": format_context(matches), "question": question}
     )
-    llm = ChatUpstage(
-        model="solar-mini-4-5",
-        base_url="https://api.upstage.ai/v1",
-    )
-    return llm.invoke(prompt_value).content
+    return load_llm().invoke(prompt_value).content
 
 
 def main() -> None:
