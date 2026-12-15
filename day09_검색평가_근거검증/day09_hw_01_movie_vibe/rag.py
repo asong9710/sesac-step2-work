@@ -77,3 +77,11 @@ def answer_movie_question(question: str) -> str:
     """의미 검색 상위 3편을 찾아 근거 답변을 만듭니다."""
     search_results = search_movies(question, k=3)
     return answer_with_evidence(question, search_results)
+
+
+def answer_movie_question_with_metadata(question: str) -> str:
+    """metadata 조건 안에서 검색한 상위 3편을 근거로 답합니다."""
+    from metadata_search import search_movies_with_metadata
+
+    search_results = search_movies_with_metadata(question, k=3)["results"]
+    return answer_with_evidence(question, search_results)

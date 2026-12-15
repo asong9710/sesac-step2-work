@@ -73,10 +73,16 @@ def ingest_documents() -> tuple[int, int, int]:
     return len(documents), before_count, after_count
 
 
-def search_movies(query: str, k: int = 3) -> list[dict]:
-    """질문과 가까운 영화 최대 k편을 유사도와 함께 검색합니다."""
+def search_movies(
+    query: str, k: int = 3, metadata_filter: dict | None = None
+) -> list[dict]:
+    """질문과 가까운 영화 최대 k편을 선택적 metadata 필터와 함께 검색합니다."""
     vector_store = load_vector_store()
-    matches = vector_store.similarity_search_with_score(query, k=k)
+    matches = vector_store.similarity_search_with_score(
+        query,
+        k=k,
+        filter=metadata_filter,
+    )
     results = []
     for rank, (document, raw_distance) in enumerate(matches, start=1):
         distance = float(raw_distance)

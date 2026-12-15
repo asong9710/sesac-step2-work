@@ -44,6 +44,7 @@ def make_movie_document(movie: dict) -> Document:
         "title": movie["title"],
         "original_title": movie["original_title"],
         "release_date": movie["release_date"],
+        "release_month": int(movie["release_date"][5:7]),
         "genres": movie["genres"],
         "runtime": movie["runtime"],
         "vote_average": movie["vote_average"],
