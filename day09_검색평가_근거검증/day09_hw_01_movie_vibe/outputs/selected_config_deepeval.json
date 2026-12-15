@@ -1,0 +1,2154 @@
+{
+  "judge_model": "solar-pro-4",
+  "selected_config": "기법 없음",
+  "metrics": [
+    "Faithfulness",
+    "Answer Relevancy",
+    "Answer Correctness",
+    "Context Precision",
+    "Context Recall",
+    "Context Relevancy"
+  ],
+  "evaluation_note": "문서 안 질문은 여섯 지표를 평가했습니다. 문서 밖 질문은 확인 불가 문장과 정확히 일치하는지만 따로 확인했습니다. 베이스라인과 설정 점수는 문서 안 질문으로 집계했습니다.",
+  "baseline_means_in_doc": {
+    "Faithfulness": 0.8348,
+    "Answer Relevancy": 0.7481,
+    "Answer Correctness": 0.8935,
+    "Context Precision": 0.9677,
+    "Context Recall": 0.9677,
+    "Context Relevancy": 0.3024
+  },
+  "selected_means_in_doc": {
+    "Faithfulness": 0.8543,
+    "Answer Relevancy": 0.773,
+    "Answer Correctness": 0.9323,
+    "Context Precision": 1.0,
+    "Context Recall": 1.0,
+    "Context Relevancy": 0.6256
+  },
+  "means_by_question_type_in_doc": {
+    "감독·출연": {
+      "Faithfulness": 0.9167,
+      "Answer Relevancy": 0.6333,
+      "Answer Correctness": 0.9833,
+      "Context Precision": 1.0,
+      "Context Recall": 1.0,
+      "Context Relevancy": 0.6071
+    },
+    "개봉일": {
+      "Faithfulness": 1.0,
+      "Answer Relevancy": 0.7,
+      "Answer Correctness": 0.96,
+      "Context Precision": 1.0,
+      "Context Recall": 1.0,
+      "Context Relevancy": 0.825
+    },
+    "상영시간": {
+      "Faithfulness": 0.9,
+      "Answer Relevancy": 0.8,
+      "Answer Correctness": 0.98,
+      "Context Precision": 1.0,
+      "Context Recall": 1.0,
+      "Context Relevancy": 0.4936
+    },
+    "장르": {
+      "Faithfulness": 1.0,
+      "Answer Relevancy": 1.0,
+      "Answer Correctness": 1.0,
+      "Context Precision": 1.0,
+      "Context Recall": 1.0,
+      "Context Relevancy": 0.1702
+    },
+    "줄거리": {
+      "Faithfulness": 0.5303,
+      "Answer Relevancy": 0.8992,
+      "Answer Correctness": 0.68,
+      "Context Precision": 1.0,
+      "Context Recall": 1.0,
+      "Context Relevancy": 0.825
+    },
+    "평점": {
+      "Faithfulness": 0.7667,
+      "Answer Relevancy": 0.6333,
+      "Answer Correctness": 0.98,
+      "Context Precision": 1.0,
+      "Context Recall": 1.0,
+      "Context Relevancy": 0.8364
+    }
+  },
+  "outside_refusal": {
+    "passed": 2,
+    "total": 2,
+    "items": [
+      {
+        "id": "golden-outside-01",
+        "input": "배드 데이는 현재 어느 OTT 서비스에서 볼 수 있어?",
+        "actual_output": "제공된 영화 정보만으로는 답변할 수 없습니다.",
+        "passed": true
+      },
+      {
+        "id": "golden-outside-02",
+        "input": "오디세이 감독 크리스토퍼 놀란은 몇 년에 태어났어?",
+        "actual_output": "제공된 영화 정보만으로는 답변할 수 없습니다.",
+        "passed": true
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "golden-001",
+      "question_type": "줄거리",
+      "input": "어벤져스: 둠스데이에서 닥터 둠의 등장 뒤 히어로들은 어떻게 대응해?",
+      "expected_output": "서로 다른 세계의 히어로들이 닥터 둠에 맞서기 위해 새로운 어벤져스로 다시 뭉칩니다.",
+      "actual_output": "제공된 영화 정보만으로는 답변할 수 없습니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "어벤져스: 둠스데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "어벤져스: 둠스데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1003596,
+          "title": "어벤져스: 둠스데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.0,
+          "success": false,
+          "reason": "정답 답변은 서로 다른 세계의 히어로들이 닥터 둠에 맞서기 위해 새로운 어벤져스로 다시 뭉친다고 구체적으로 서술하고 있습니다. 그러나 실제 출력은 제공된 영화 정보만으로는 답변할 수 없다고 하여, 정답 답변의 핵심 사실(히어로들의 대응 방식)을 전혀 담지 못했습니다. 평가 단계 1과 2에 따라 사실 불일치와 핵심 정보 누락이 명확하므로 낮은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 감점 항목이 전혀 없었기 때문입니다. irrelevant_statements가 빈 목록이므로 질문과 관련 없다고 판단된 문장이 하나도 없었고, 답변에서 닥터 둠 등장 이후 히어로들의 대응을 질문 의도에 맞게 정확히 서술하여 모든 내용이 관련성이 있다고 평가되었습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서가 닥터 둠 등장 후 히어로들이 새로운 어벤져스로 다시 뭉친다는 대응 방식을 직접적으로 명시하고 있어 정답 답변에 완전히 쓸모 있으므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 감점된 항목이 없으며, 1번 문서의 줄거리 부분에서 '닥터 둠에 맞서기 위해 서로 다른 세계의 히어로들이 새로운 어벤져스로 다시 뭉치고'라는 내용이 직접적으로 언급되어 있어 정답 답변 전체가 완벽하게 뒷받침됩니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 문서들이 질문과 모두 관련되어 감점 요소가 없었기 때문입니다. 1번 문서는 닥터 둠의 등장과 위기 상황을, 2번 문서는 히어로들이 새로운 어벤져스로 다시 뭉쳐 대응하는 내용을 담고 있어 질문의 핵심인 닥터 둠 등장 뒤 히어로들의 대응 방식을 잘 뒷받침합니다."
+        },
+        "Faithfulness": {
+          "score": 0.0,
+          "success": false,
+          "reason": "점수가 0.00인 이유는 감점된 주장의 이유가 따로 기록되지 않았기 때문입니다. 검색된 문서로 확인되지 않는 모호한 주장도 없어, 감점 사유가 구체적으로 명시되지 않은 상태에서 점수가 0.00으로 산출되었습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-002",
+      "question_type": "줄거리",
+      "input": "클레이페이스에서 맷 헤이건은 왜 복수에 나서?",
+      "expected_output": "자신을 공격한 범죄 조직에 연루된 자들의 정체를 알게 되어, 자신에게 모든 것을 빼앗아간 이들을 향해 복수에 나섭니다.",
+      "actual_output": "[1위] 맷 헤이건은 범죄 조직의 타겟이 되어 얼굴이 처참하게 훼손되고 커리어와 사람들을 모두 잃은 뒤, 과학자 닥터 케이틀린의 미완성 최첨단 나노 기술로 예전의 얼굴을 되찾지만 몸에는 끔찍한 변화가 시작됩니다. 또한 자신을 공격한 범죄 조직에 연루된 자들의 정체를 알게 되자 걷잡을 수 없는 분노에 사로잡혀, 자신의 모든 것을 빼앗아간 이들을 향한 처절한 복수에 나섭니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "클레이페이스",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "클레이페이스"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1400940,
+          "title": "클레이페이스"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.9,
+          "success": true,
+          "reason": "답은 정답 답변의 핵심 사실인 '자신을 공격한 범죄 조직에 연루된 자들의 정체를 알게 되어, 자신에게 모든 것을 빼앗아간 이들을 향해 복수에 나선다'는 내용을 포함하고 있어 사실 관계가 일치합니다. 다만 정답 답변에는 없는 나노 기술, 얼굴 훼손, 커리어 상실 등 추가적인 배경 설명이 포함되어 있으나, 이는 핵심 사실을 훼손하지 않으며 오히려 맥락을 보완합니다. 따라서 핵심 사실이 누락되지 않았고 다른 사실도 없으므로 높은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 0.8888888888888888,
+          "success": true,
+          "reason": "점수가 0.89인 이유는 답변이 질문의 핵심인 맷 헤이건의 복수 동기를 잘 설명했지만, 닥터 케이틀린에 대한 설명이 질문과 직접적인 관련이 없어 감점되었기 때문입니다. 1번 문서에서 닥터 케이틀린은 맷 헤이건의 복수 동기와 무관한 별개의 인물에 대한 설명으로 판단되어 관련 없는 진술로 분류되었습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 문서 중 1번 문서만 사용되었으며, 해당 문서가 질문에 대한 정답을 만드는 데 직접적으로 도움이 된다고 판정되어 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 모든 문장이 1번 문서의 줄거리에 명시된 내용과 정확히 일치하여 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 1번 문서에서 맷 헤이건이 범죄 조직에 의해 얼굴이 훼손되고 모든 것을 잃자, 자신을 공격한 범죄 조직에 연루된 자들의 정체를 알게 되어 분노에 사로잡혀 복수에 나선다는 내용이 질문에 직접적으로 답하고 있기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Faithfulness": {
+          "score": 0.8181818181818182,
+          "success": true,
+          "reason": "검색된 문서로 확인되지 않는 모호한 주장이 두 개 있어 각각 감점되었지만, 나머지 내용은 검색된 문서와 일치하여 0.82 점을 받았습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-003",
+      "question_type": "줄거리",
+      "input": "오디세이에서 오디세우스가 귀향하며 겪게 될 시련은 무엇이야?",
+      "expected_output": "그의 귀환 앞에는 거대한 폭풍과 괴물들, 그리고 거스를 수 없는 운명의 시련이 기다리고 있습니다.",
+      "actual_output": "[1위] 「오디세이」에서 오디세우스는 10년간 이어진 트로이 전쟁을 승리로 이끈 영웅으로, 왕의 부재를 틈타 침탈과 권력 다툼이 벌어진 왕국에서 아내 '페넬로페'와 아들 '텔레마코스'에게 돌아가기 위한 여정을 나선다. 그러나 신들의 분노를 산 그의 귀환 앞에는 거대한 폭풍과 괴물들, 그리고 거스를 수 없는 운명의 시련이 기다리고 있다고 안내된다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "오디세이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "오디세이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1368337,
+          "title": "오디세이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.9,
+          "success": true,
+          "reason": "답은 정답 답변의 핵심 사실인 '거대한 폭풍과 괴물들, 그리고 거스를 수 없는 운명의 시련'을 모두 포함하고 있으며, 표현도 거의 일치한다. 다만 정답 답변에 있는 존댓말 종결어미 '~습니다'가 답에서는 '~있다고 안내된다'로 서술 방식이 약간 다르지만, 사실 관계 자체는 정확히 전달되었다. 핵심 내용이 누락되지 않았고 다른 사실도 없으므로 높은 점수를 준다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 문서들이 오디세우스의 귀향 시련에 대한 내용을 충분히 담고 있어 질문과 완전히 관련이 있기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서가 오디세우스의 귀향 시련으로 거대한 폭풍, 괴물들, 운명의 시련을 명시하여 예상 출력과 정확히 일치했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 모든 문장이 1번 문서의 줄거리에 그대로 등장하여 완전히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 오디세우스의 귀향 시련으로 거대한 폭풍과 괴물들, 운명의 시련을 명확히 언급하고 있어 질문과 완전히 부합하므로 감점 없이 1.00점이 부여되었습니다."
+        },
+        "Faithfulness": {
+          "score": 0.8333333333333334,
+          "success": true,
+          "reason": "검색된 문서로 확인되지 않는 모호한 주장이 있어 감점되었기 때문에 점수가 0.83입니다. 1번 문서 등 검색 결과에서 해당 주장을 뒷받침할 근거가 명확히 제시되지 않아 감점이 발생했습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-004",
+      "question_type": "줄거리",
+      "input": "스파이더맨: 브랜드 뉴 데이에서 피터가 스파이더맨으로 맞서는 이유는 뭐야?",
+      "expected_output": "다시 위협에 빠진 MJ와 모두를 지키기 위해서입니다.",
+      "actual_output": "[1위] 4년 전 소중한 사람들을 지키기 위해 모두의 기억에서 사라진 피터 파커는 친절한 이웃 스파이더맨으로서 뉴욕을 지키며 고독한 삶을 살았고, 예상치 못한 DNA 변이로 통제 불가능한 힘에 사로잡히고 진짜 정체를 아는 적과 마주하게 됩니다. 타인의 의식을 조종하는 정체불명의 존재로 모두가 피터를 노리는 적이 될 수 있는 혼란 속에서 피터는 다시 위협에 빠진 MJ와 모두를 지키기 위해 스파이더맨으로 그들 앞에 서게 됩니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "스파이더맨: 브랜드 뉴 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "스파이더맨: 브랜드 뉴 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 969681,
+          "title": "스파이더맨: 브랜드 뉴 데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.8,
+          "success": true,
+          "reason": "답은 정답 답변의 핵심 내용인 '다시 위협에 빠진 MJ와 모두를 지키기 위해서'라는 이유를 포함하고 있어 사실 관계가 일치합니다. 다만 정답 답변이 간결하게 이유만 제시한 반면, 답은 영화의 배경 설정과 추가 서사를 길게 서술하여 핵심만 추출한 정답 답변보다 정보량이 많고 다소 장황합니다. 핵심 사실이 누락되지 않았고 다른 사실이 추가되었을 뿐이므로 감점 폭은 크지 않습니다."
+        },
+        "Answer Relevancy": {
+          "score": 0.8571428571428571,
+          "success": true,
+          "reason": "점수가 0.86인 이유는 답변이 질문의 핵심을 잘 설명했지만, '브랜드 뉴 데이'라는 특정 시기나 상황에 대한 구체적인 맥락이 일부 부족했기 때문입니다. 감점된 항목은 질문과 직접 관련 없는 내용이 아니라, 해당 시기의 사건 배경을 더 명확히 짚어주지 못한 점에서 소폭 감점된 것으로 보입니다. 1번 문서에서 관련 정보를 가져왔으나, 시기별 세부 설명이 더 필요했습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서의 줄거리에 피터가 MJ와 모두를 지키기 위해 스파이더맨으로 맞선다는 이유가 직접적으로 명시되어 있어 질문에 대한 정답을 만드는 데 매우 유용했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 문장이 1번 문서의 줄거리 부분과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되므로 점수가 1.00입니다. 감점된 항목은 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 피터가 스파이더맨으로 맞서는 이유가 MJ와 소중한 사람들을 지키기 위해서라고 명확히 서술되어 있어 질문과 완전히 일치하므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없으므로 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없어 모든 내용이 충실합니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-005",
+      "question_type": "줄거리",
+      "input": "피터 파커가 모두의 기억에서 사라진 이유는 뭐야?",
+      "expected_output": "소중한 사람들을 지키기 위해 모두의 기억에서 사라졌습니다.",
+      "actual_output": "[1위] 피터 파커는 4년 전 소중한 사람들을 지키기 위해 모두의 기억에서 사라졌습니다. 이후 친절한 이웃 스파이더맨으로서 뉴욕을 지키며 고독한 삶을 살아가던 중, 예상치 못한 DNA 변이로 통제 불가능한 힘에 사로잡히고 진짜 정체를 아는 적과 마주하게 됩니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": null,
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": null,
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 969681,
+          "title": "스파이더맨: 브랜드 뉴 데이"
+        },
+        {
+          "rank": 2,
+          "id": 1765072,
+          "title": "유 캔 씨 에브리씽"
+        },
+        {
+          "rank": 3,
+          "id": 1400336,
+          "title": "미트 페어런츠 4"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.8,
+          "success": true,
+          "reason": "답은 정답 답변의 핵심 사실인 '소중한 사람들을 지키기 위해 모두의 기억에서 사라졌다'는 내용을 정확히 포함하고 있습니다. 다만 정답 답변에는 없는 '4년 전', '뉴욕을 지키며 고독한 삶', 'DNA 변이', '통제 불가능한 힘', '진짜 정체를 아는 적' 등의 추가 정보가 포함되어 있습니다. 핵심 사실은 일치하므로 기본 점수는 주되, 불필요한 추가 서술이 있어 약간의 감점을 적용합니다."
+        },
+        "Answer Relevancy": {
+          "score": 0.75,
+          "success": true,
+          "reason": "점수가 0.75인 이유는 질문과 관련 없다고 판단된 문장에 대한 감점이 반영되었기 때문입니다. 구체적으로, 검색된 문서에서 순위 표시가 피터 파커의 기억 소실 이유와 직접적인 관련이 없는 부가 정보라는 점이 irrelevant_statements 항목에서 감점 사유로 작용했습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 문서 중 1번 문서만 정답 답변에 쓸모가 있다고 판정되었고, 2번과 3번 문서는 질문과 무관하여 쓸모 없다고 판정되었습니다. 쓸모 있는 문서가 가장 높은 순위에 배치되어 있어 점수가 1.00으로 감점 없이 산출되었습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 모든 문장이 1번 문서의 줄거리에 명시된 내용과 정확히 일치하여 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.125,
+          "success": false,
+          "reason": "점수가 0.12인 이유는 관련 문장이 하나뿐이고 나머지 6개 문서는 질문과 무관하다고 판단되었기 때문입니다. 감점된 항목은 1번부터 6번까지의 문서들이 피터 파커의 기억 소실 이유와 관련된 내용을 전혀 담고 있지 않아 관련성이 없다고 평가된 점입니다."
+        },
+        "Faithfulness": {
+          "score": 0.0,
+          "success": false,
+          "reason": "검색된 문서로 확인할 수 없는 주장이 네 개 있어 감점되었고, 그 결과 점수가 0.00이 되었습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-006",
+      "question_type": "감독·출연",
+      "input": "배드 데이의 감독은 누구야?",
+      "expected_output": "Jake Szymanski",
+      "actual_output": "[1위] 배드 데이(Bad Day)의 감독은 Jake Szymanski입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "배드 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "배드 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1515392,
+          "title": "배드 데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "실제 출력(답)은 '배드 데이(Bad Day)의 감독은 Jake Szymanski입니다.'라고 답했고, 정답 답변은 'Jake Szymanski'입니다. 핵심 사실인 감독 이름 'Jake Szymanski'가 정확히 일치하며, 누락된 핵심 정보도 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높기 때문입니다. 감점된 항목이 없으므로 모든 평가 기준을 충족했습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에 배드 데이의 감독이 Jake Szymanski라고 직접 명시되어 있어 정답을 만드는 데 쓸모가 있다고 판정되었고, 감점된 항목이 없어 점수가 1.00입니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 모든 문장이 1번 문서에서 직접 확인되어 뒷받침되므로 감점 없이 1.00점입니다."
+        },
+        "Context Relevancy": {
+          "score": 0.3333333333333333,
+          "success": false,
+          "reason": "검색된 1번 문서에서 질문과 관련 있다고 본 문장이 하나뿐이고, 질문과 관련 없다고 본 문장이 없어 관련 정보 비율이 낮았기 때문에 점수가 0.33으로 낮게 나왔습니다. 감점된 항목은 관련 문장 수가 부족한 점이며, 이로 인해 전체 평가에서 낮은 점수를 받았습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없으므로 점수가 1.00입니다. 검색된 문서에서 모순되는 주장이 발견되지 않았습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-007",
+      "question_type": "감독·출연",
+      "input": "배드 데이 출연진 중 이름이 영어 알파벳으로 적힌 배우는 누구야?",
+      "expected_output": "Jessica Belkin",
+      "actual_output": "배드 데이 출연진 중 이름이 영어 알파벳으로 적힌 배우는 Jessica Belkin입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "배드 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "배드 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1515392,
+          "title": "배드 데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "실제 출력(답)은 정답 답변에서 요구한 핵심 사실인 'Jessica Belkin'을 정확히 포함하고 있습니다. 다만 '배드 데이 출연진 중 이름이 영어 알파벳으로 적힌 배우는'이라는 문맥과 함께 '[1위]'라는 추가 정보가 붙어 있지만, 이는 정답 답변의 핵심 사실과 배치되지 않으며 누락된 핵심 사실도 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 검색된 문서 중 1번 문서가 배드 데이 출연진에 대한 정보를 제공하지 않고 질문과 무관한 순위 정보만 담고 있어 감점되었기 때문입니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 질문에 필요한 정보가 정확히 포함되어 있어 감점된 항목이 없기 때문입니다. 1번 문서에서 영어 알파벳으로 표기된 배우 이름(Cameron Diaz, Rhenzy Feliz, Danielle Brooks, Jessica Belkin, Ed O'Neill)을 모두 확인할 수 있어 정답 도출에 완전히 유용합니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 감점된 항목은 없으며, 1번 문서의 '출연(저장된 표기)' 및 '출연(원어 표기)' 항목에 'Jessica Belkin'이 명시되어 있어 해당 문장이 문서에 귀속됩니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 문서에서 질문과 관련 있다고 판단된 문장들이 모두 출연진 정보를 포함하고 있으며, 그중 'Jessica Belkin'과 'Ed O'Neill'처럼 영어 알파벳으로 표기된 배우 이름이 명확히 확인되어 감점 없이 1.00점을 받았습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없으므로 점수는 1.00입니다. 검색된 문서와 모순되는 주장이 하나도 없어 모든 주장이 검색된 문서로 뒷받침됩니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-008",
+      "question_type": "감독·출연",
+      "input": "가방을 든 남자를 연출한 감독은 누구야?",
+      "expected_output": "Adam Shankman",
+      "actual_output": "[가방을 든 남자]의 감독은 Adam Shankman입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "가방을 든 남자",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "가방을 든 남자"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1137888,
+          "title": "가방을 든 남자"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "실제 출력(답)은 '가방을 든 남자'의 감독을 Adam Shankman으로 정확히 명시하여 정답 답변과 핵심 사실이 일치한다. 다만 정답 답변에는 없는 '[1위]'라는 불필요한 정보가 추가되었으나, 이는 핵심 사실 비교에 영향을 주지 않으므로 감점 사유가 되지 않는다. 평가 기준에 따라 핵심 사실이 정확히 포함되었으므로 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 0.0,
+          "success": false,
+          "reason": "점수가 0.00인 이유는 질문과 관련 없다고 판단한 문장이 없었기 때문에 감점 요인이 없음에도 불구하고, 검색된 문서들에서 가방을 든 남자를 연출한 감독에 대한 정보를 전혀 찾을 수 없어 답변이 완전히 부재했기 때문입니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 문서 중 1번 문서가 질문에 필요한 정답을 직접적으로 포함하고 있어 유용하다고 판정되었기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서에 명시된 '감독(저장된 표기): Adam Shankman' 및 '감독(원어 표기): Adam Shankman' 정보로 완전히 뒷받침되어 감점된 항목이 없기 때문입니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단한 문장이 '가방을 든 남자(The Man with the Bag)의 감독은 Adam Shankman이다'로, 질문의 핵심을 정확히 답변하고 있어 감점된 항목이 없으므로 점수가 1.00입니다."
+        },
+        "Faithfulness": {
+          "score": 0.5,
+          "success": true,
+          "reason": "검색된 문서로 확인되지 않는 주장이 있어 감점되었고, 그 외 감점된 이유는 따로 적히지 않아 점수가 0.50입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-009",
+      "question_type": "감독·출연",
+      "input": "영화 씬의 감독은 누구야?",
+      "expected_output": "Jithu Madhavan",
+      "actual_output": "영화 '씬'의 감독은 Jithu Madhavan입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "씬",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "씬"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1402181,
+          "title": "씬"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.9,
+          "success": true,
+          "reason": "답은 정답 답변과 핵심 사실(감독 이름 Jithu Madhavan)이 정확히 일치한다. 다만 정답 답변에는 없는 '[1위]'라는 추가 정보가 포함되어 있으나, 이는 핵심 사실을 훼손하지 않으므로 큰 감점 사유는 아니다. 평가 기준에 따라 핵심 사실이 누락되지 않고 일치하므로 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 1번 문서에서 영화 '씬'의 순위 정보가 감독에 대한 질문과 관련이 없다고 판단되어 감점되었기 때문입니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 영화 씬의 감독이 Jithu Madhavan이라고 직접 명시되어 있어 질문에 필요한 정보를 정확히 제공하기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 감점된 항목은 없으며, 1번 문서에 '감독(저장된 표기): Jithu Madhavan' 및 '감독(원어 표기): Jithu Madhavan'으로 명시되어 있어 정답 답변의 문장을 직접 확인할 수 있습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.14285714285714285,
+          "success": false,
+          "reason": "점수가 0.14로 낮은 이유는 검색된 문서 중 1번 문서만 질문과 관련 있다고 판단되었고, 나머지 문서들은 질문과 무관하다고 평가되었기 때문입니다. 관련 문장은 '영화 씬의 감독은 Jithu Madhavan이다.' 하나뿐이어서 충분한 정보를 제공하지 못해 감점되었습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없으므로 감점 없이 만점을 받았습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-010",
+      "question_type": "감독·출연",
+      "input": "씬의 출연진 중 이름이 영어 알파벳으로 적힌 배우들을 알려 줘.",
+      "expected_output": "Suriya, Naslen, Anandaraj, Suresh Mathiyalagan",
+      "actual_output": "[1위] 씬의 출연진 중 이름이 영어 알파벳으로 적힌 배우는 Suriya, Naslen, Anandaraj, Suresh Mathiyalagan입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "씬",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "씬"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1402181,
+          "title": "씬"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "실제 출력(답)은 정답 답변에 포함된 핵심 사실인 Suriya, Naslen, Anandaraj, Suresh Mathiyalagan 네 배우를 모두 정확히 포함하고 있어 사실 관계가 일치합니다. 다만 정답 답변에는 없는 '[1위]'라는 불필요한 정보가 추가되었으나, 이는 핵심 사실의 누락이나 정답과의 불일치에 해당하지 않으므로 감점 사유가 되지 않습니다. 평가 기준에 따라 핵심 사실이 모두 포함되었고 다른 사실이 없으므로 높은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 0.8,
+          "success": true,
+          "reason": "점수가 0.80인 이유는 답변이 질문에 대체로 부합하지만, 질문과 관련 없다고 판단된 문장이 포함되어 감점되었기 때문입니다. 구체적으로, 출연진 목록이나 순위와 관련된 내용이 영어 알파벳으로 적힌 배우 이름을 묻는 질문과 직접적인 관련이 없어 감점 요인으로 작용했습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 출연진 중 영어 알파벳으로 표기된 배우들(Suriya, Naslen, Anandaraj, Suresh Mathiyalagan)이 정확히 명시되어 있어 질문에 필요한 정보를 충분히 제공했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변에 포함된 모든 이름이 1번 문서의 출연 표기에서 그대로 확인되어, 정답의 모든 문장이 검색된 문서로 완전히 뒷받침되므로 감점 없이 1.00점이 되었습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.16666666666666666,
+          "success": false,
+          "reason": "점수가 0.17로 낮은 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 출연진 정보를 포함하고 있지만, 영어 알파벳으로 적힌 배우 이름(Suriya, Naslen, Anandaraj, Suresh Mathiyalagan 등) 외에 말라얄람 문자로 된 이름(നസ്രയ നസീം)도 함께 포함되어 있어 질문의 조건에 정확히 부합하지 않는 정보가 섞여 있기 때문입니다. 또한 질문과 관련 없다고 판단된 문장이 모두 None으로 처리되어 감점 요소가 명확히 드러나지 않지만, 관련 문장 내 정보의 정확성 부족으로 인해 점수가 낮게 산출되었습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 문서에서 감점된 주장이 없어 점수가 1.00입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-011",
+      "question_type": "감독·출연",
+      "input": "타인의 이름으로의 감독은 누구야?",
+      "expected_output": "오리올 파울로",
+      "actual_output": "[1위] 영화 「타인의 이름으로」의 감독은 오리올 파울로(Oriol Paulo)입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "타인의 이름으로",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "타인의 이름으로"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1623160,
+          "title": "타인의 이름으로"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "실제 출력(답)은 영화 「타인의 이름으로」의 감독이 오리올 파울로(Oriol Paulo)라고 정확히 명시했으며, 이는 정답 답변(오리올 파울로)과 핵심 사실이 완전히 일치한다. 정답 답변에 포함된 감독 이름이라는 핵심 사실이 누락되지 않았고, 다른 사실이 제시되지도 않았다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에서 '감독(저장된 표기): 오리올 파울로'라고 명시되어 있어 질문에 대한 정답을 직접적으로 확인할 수 있기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서에서 '감독(저장된 표기): 오리올 파울로'로 명시되어 뒷받침되었기 때문이며, 감점된 항목은 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장들이 모두 질문과 직접적으로 연관되어 있고, 질문과 관련 없다고 본 문장이 하나도 없기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 없으므로 모든 내용이 충실합니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-012",
+      "question_type": "장르",
+      "input": "어벤져스: 둠스데이의 장르는 뭐야?",
+      "expected_output": "SF, 액션, 모험",
+      "actual_output": "[1위] 어벤져스: 둠스데이의 장르는 SF, 액션, 모험입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "어벤져스: 둠스데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "어벤져스: 둠스데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1003596,
+          "title": "어벤져스: 둠스데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 'SF, 액션, 모험'이라고 정확히 제시했고, 정답 답변과 핵심 장르 정보가 완전히 일치한다. 빠진 사실이나 다른 사실이 없으므로 높은 점수를 준다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서에서 어벤져스: 둠스데이의 장르 정보를 정확히 제공했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 문서가 1개뿐이고 해당 문서가 질문에 필요한 장르 정보를 직접적으로 포함하고 있어 감점 없이 1.00점이 부여되었습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 장르 정보가 1번 문서의 '장르: SF, 액션, 모험' 부분에서 직접 명시되어 있어 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.14285714285714285,
+          "success": false,
+          "reason": "검색된 문서 중 1번 문서에서 '어벤져스: 둠스데이의 장르는 SF, 액션, 모험이다'라는 관련 문장이 하나 발견되었지만, 나머지 문서들은 질문과 무관한 내용으로 구성되어 있어 전체 점수가 0.14로 낮게 산출되었습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 주장이 없으므로 점수는 1.00입니다. 검색된 문서와 충돌하는 내용이 전혀 없어 모든 주장이 문서와 일치하기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-013",
+      "question_type": "장르",
+      "input": "클레이페이스의 장르는 뭐야?",
+      "expected_output": "공포, 스릴러, SF",
+      "actual_output": "[1위] 클레이페이스의 장르는 공포, 스릴러, SF입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "클레이페이스",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "클레이페이스"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1400940,
+          "title": "클레이페이스"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 완전히 일치하여 공포, 스릴러, SF라는 장르 정보를 정확히 포함하고 있습니다. 핵심 사실이 누락되지 않았고 다른 사실도 없으므로 평가 기준에 강하게 부합합니다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 클레이페이스의 장르에 대한 답변이 적절하게 제공되었기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에서 클레이페이스의 장르가 공포, 스릴러, SF라고 명시되어 있어 질문에 정확히 부합하는 정보를 제공했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서에 명시된 '장르: 공포, 스릴러, SF' 정보와 정확히 일치하여 완전히 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.125,
+          "success": false,
+          "reason": "점수가 0.12인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 '클레이페이스의 장르는 공포, 스릴러, SF이다.' 하나뿐이고, 나머지 문서들은 질문과 관련이 없다고 평가되었기 때문입니다. 감점된 항목은 관련 없는 문서가 여러 개 포함되어 있어 전체 관련도 점수가 낮아진 것입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 감점된 주장이 하나도 없기 때문입니다. 검색된 문서와 충돌하는 내용이 없으므로 모든 주장이 검색된 문서로 뒷받침됩니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-014",
+      "question_type": "장르",
+      "input": "오디세이의 장르는 뭐야?",
+      "expected_output": "모험, 액션, 판타지",
+      "actual_output": "[1위] 오디세이(The Odyssey)의 장르는 모험, 액션, 판타지입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "오디세이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "오디세이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1368337,
+          "title": "오디세이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 동일하게 '모험, 액션, 판타지'라고 정확히 제시했습니다. 핵심 사실이 모두 포함되어 있으며, 다른 사실이 추가되지도 않았습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 1번 문서가 오디세이의 장르를 정확히 답변했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서가 오디세이의 장르를 모험, 액션, 판타지로 명시적으로 기재하여 예상 출력과 정확히 일치했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 감점된 항목은 없으며, 1번 문서의 '장르: 모험, 액션, 판타지' 부분에서 정확히 일치하는 정보를 찾을 수 있어 완벽한 점수를 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.25,
+          "success": false,
+          "reason": "점수가 0.25인 이유는 검색된 문서 중 1번 문서에서 질문과 관련 있다고 판단된 문장이 하나뿐이고, 나머지 문서들은 질문과 관련이 없다고 평가되었기 때문입니다. 감점된 항목은 관련 문장이 단 하나만 존재하여 충분한 정보를 제공하지 못한 점입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 주장이 없어 점수가 1.00입니다. 검색된 문서에서 모순되는 내용이 발견되지 않았습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-015",
+      "question_type": "장르",
+      "input": "스파이더맨: 브랜드 뉴 데이의 장르는 뭐야?",
+      "expected_output": "SF, 액션, 모험",
+      "actual_output": "[1위] 스파이더맨: 브랜드 뉴 데이의 장르는 SF, 액션, 모험입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "스파이더맨: 브랜드 뉴 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "스파이더맨: 브랜드 뉴 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 969681,
+          "title": "스파이더맨: 브랜드 뉴 데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 완전히 일치한다. 정답 답변의 핵심 사실인 'SF, 액션, 모험'이 답에 모두 포함되어 있으며, 누락된 정보나 다른 사실이 없다. 따라서 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서들이 질문에 필요한 정보를 충분히 담고 있기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 문서 중 1번 문서에 질문의 정답인 장르 정보가 정확히 명시되어 있어, 해당 문서가 답변 생성에 완전히 유용하다고 판정되었기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 장르 정보(SF, 액션, 모험)가 1번 문서의 '장르: SF, 액션, 모험' 부분에 직접 명시되어 있어 정답의 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.08333333333333333,
+          "success": false,
+          "reason": "검색된 문서에서 질문과 관련 있다고 판단한 문장이 하나뿐이고, 나머지 문서들은 질문과 무관하다고 평가되어 점수가 0.08로 낮게 나왔습니다. 감점된 항목은 관련 문장이 부족하고 무관한 문서가 많다는 점입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없으므로 점수는 1.00입니다. 검색된 문서와 답변 사이에 모순이 발견되지 않아 감점이 발생하지 않았습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-016",
+      "question_type": "개봉일",
+      "input": "어벤져스: 둠스데이의 개봉일은 언제야?",
+      "expected_output": "2026년 12월 15일",
+      "actual_output": "[1위] 어벤져스: 둠스데이의 개봉일은 2026년 12월 15일입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "어벤져스: 둠스데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "어벤져스: 둠스데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1003596,
+          "title": "어벤져스: 둠스데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 정확히 일치한다. 정답 답변의 핵심 사실인 '2026년 12월 15일'이 답에 그대로 포함되어 있으며, 다른 사실이나 누락된 정보가 없다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 어벤져스: 둠스데이의 개봉일에 대한 정보가 검색된 문서에서 정확하게 제공되었기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서가 질문에 필요한 개봉일 정보를 정확히 포함하고 있어 감점 없이 만점을 받았기 때문입니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 날짜 2026년 12월 15일이 1번 문서의 개봉일 정보와 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단된 문장이 '어벤져스: 둠스데이의 개봉일은 2026-12-15이다.'로 정확히 일치하여 감점 항목이 없으므로 점수가 1.00입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 없으므로 모든 주장이 검색된 문서로 뒷받침됩니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-017",
+      "question_type": "개봉일",
+      "input": "클레이페이스의 정확한 개봉일은 언제야?",
+      "expected_output": "2026년 10월 19일",
+      "actual_output": "클레이페이스의 개봉일은 2026년 10월 19일입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "클레이페이스",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "클레이페이스"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1400940,
+          "title": "클레이페이스"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.9,
+          "success": true,
+          "reason": "답은 정답 답변과 동일한 날짜인 2026년 10월 19일을 정확히 제시하고 있어 핵심 사실이 일치합니다. 다만 정답 답변에는 없는 '[1위]'라는 불필요한 정보가 추가되었으나, 이는 사실 관계를 왜곡하지 않으므로 큰 감점 요인은 아닙니다. 전반적으로 평가 기준에 부합합니다."
+        },
+        "Answer Relevancy": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 검색된 문서 중 일부가 클레이페이스의 개봉일과 무관한 순위 정보를 제공하여 관련성을 떨어뜨렸기 때문입니다. 감점된 항목은 질문과 관련 없다고 판단된 진술로, 해당 진술은 클레이페이스의 개봉일과 관련이 없는 순위 정보를 제공하고 있어 입력 질문에 대한 답변과 무관합니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 문서 중 1번 문서에 클레이페이스의 개봉일이 2026-10-19로 명확히 명시되어 있어 질문에 정확히 답할 수 있는 정보를 제공했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 유일한 문장이 1번 문서의 '개봉일: 2026-10-19' 부분에서 해당 날짜를 확인할 수 있어 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단된 문장이 클레이페이스의 개봉일을 2026-10-19로 정확히 제시하고 있어, 질문과 무관한 문장이 하나도 없으므로 감점 없이 1.00점이 되었습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서들과 답변 사이에 모순이 전혀 발견되지 않았기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-018",
+      "question_type": "개봉일",
+      "input": "오디세이의 개봉일은 언제야?",
+      "expected_output": "2026년 7월 15일",
+      "actual_output": "오디세이의 개봉일은 2026년 7월 15일입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "오디세이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "오디세이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1368337,
+          "title": "오디세이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 핵심 사실(2026년 7월 15일)이 정확히 일치한다. 다만 정답 답변에 없는 '[1위]'라는 불필요한 정보가 추가되었으나, 이는 핵심 사실 일치 여부에 영향을 주지 않으므로 감점하지 않는다."
+        },
+        "Answer Relevancy": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 1번 문서가 오디세이의 개봉일에 대한 정보를 전혀 제공하지 않아 질문과 무관하다고 판단되었기 때문입니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 '개봉일: 2026-07-15'라고 명시되어 있어 질문에 대한 정확한 답변을 도출하는 데 직접적으로 기여했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 날짜 정보가 1번 문서에 명시된 개봉일과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에 질문에서 요구한 개봉일(2026-07-15)이 정확히 포함되어 있어 관련 정보가 완벽하게 제공되었고, 질문과 관련 없다고 판단된 문장이 없어 감점 요소가 없으므로 점수가 1.00입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서에서 모델의 주장과 모순되는 내용이 전혀 발견되지 않았기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-019",
+      "question_type": "개봉일",
+      "input": "스파이더맨: 브랜드 뉴 데이의 개봉일은 언제야?",
+      "expected_output": "2026년 7월 29일",
+      "actual_output": "[1위] 스파이더맨: 브랜드 뉴 데이의 개봉일은 2026년 7월 29일입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "스파이더맨: 브랜드 뉴 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "스파이더맨: 브랜드 뉴 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 969681,
+          "title": "스파이더맨: 브랜드 뉴 데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 동일하게 2026년 7월 29일이라는 개봉일을 정확히 제시하고 있어 핵심 사실이 일치한다. 정답 답변에 포함된 날짜 정보가 누락되지 않았고, 다른 사실을 진술하지도 않았다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단한 문장이 하나도 없고, 1번 문서에서 스파이더맨: 브랜드 뉴 데이의 개봉일 정보를 정확히 제공했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에 '개봉일: 2026-07-29'라고 명시되어 있어 질문에 대한 정확한 답변을 도출하는 데 직접적으로 기여했으므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 날짜 정보가 1번 문서에 명시된 개봉일과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.125,
+          "success": false,
+          "reason": "점수가 0.12인 이유는 질문과 관련 있다고 판단된 문장이 1번 문서에 한 개만 존재하여 관련 문장 수가 매우 적었기 때문입니다. 감점된 항목은 관련 문장이 하나뿐이라 충분한 근거를 제공하지 못한 점입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없고 모순이 발견되지 않아 점수가 1.00입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-020",
+      "question_type": "상영시간",
+      "input": "어벤져스: 둠스데이의 상영 시간은 몇 분이야?",
+      "expected_output": "150분",
+      "actual_output": "[1위] 어벤져스: 둠스데이의 상영 시간은 150분입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "어벤져스: 둠스데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "어벤져스: 둠스데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1003596,
+          "title": "어벤져스: 둠스데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 정확히 일치하여 상영 시간이 150분이라는 핵심 사실을 올바르게 전달했다. 숫자 정보가 누락되거나 다른 내용이 없으며, 정답 답변이 단순 사실 제시이므로 답변 불가 상황도 아니다. 따라서 평가 기준에 완전히 부합한다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 '상영 시간: 150분'이라고 명시되어 있어 입력 질문의 상영 시간 문의에 대한 정확한 답변을 제공하기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 핵심 내용인 '150분'이 1번 문서의 '상영 시간: 150분' 부분에서 직접 확인되어 모든 문장이 검색된 문서로 완벽하게 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.125,
+          "success": false,
+          "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단한 문장이 하나뿐이고, 나머지 문서들은 질문과 무관하다고 평가되어 관련 정보가 부족했기 때문에 점수가 0.12로 낮게 나왔습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서에서 모순되는 주장이 발견되지 않았습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-021",
+      "question_type": "상영시간",
+      "input": "클레이페이스의 상영 시간은 몇 분이야?",
+      "expected_output": "109분",
+      "actual_output": "클레이페이스의 상영 시간은 109분입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "클레이페이스",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "클레이페이스"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1400940,
+          "title": "클레이페이스"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.9,
+          "success": true,
+          "reason": "답은 정답 답변과 동일하게 109분이라고 정확히 제시했습니다. 다만 정답 답변에는 없는 '[1위]'라는 추가 정보가 포함되어 있으나, 핵심 사실인 상영 시간 109분은 일치하므로 큰 감점 사유는 아닙니다."
+        },
+        "Answer Relevancy": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 1번 문서가 클레이페이스의 상영 시간 정보를 제공하지 않고 무관한 순위 정보만 제공했기 때문입니다. 질문과 관련 없는 내용만 포함되어 감점되었습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 '상영 시간: 109분'이라고 명시되어 있어 질문에 대한 정답을 도출하는 데 직접적으로 기여했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 핵심 정보인 109분이 1번 문서의 '상영 시간: 109분' 부분에서 그대로 확인되어 모든 문장이 검색된 문서로 충분히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단된 문장이 '클레이페이스의 상영 시간은 109분이다.'로 질문에 정확히 답하고 있어 감점된 항목이 없으므로 점수가 1.00입니다."
+        },
+        "Faithfulness": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 1번 문서에서 영화 '클레이페이스'의 상영 시간이 109분이라고 명시되어 있지만, '상영 시간이 1위'라는 주장은 문서에 언급되지 않아 문서 내용과 일치하지 않기 때문입니다. 상영 시간 길이와 순위는 다른 개념이므로 이 부분에서 감점이 발생했습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-022",
+      "question_type": "상영시간",
+      "input": "오디세이의 상영 시간은 몇 분이야?",
+      "expected_output": "173분",
+      "actual_output": "오디세이의 상영 시간은 173분입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "오디세이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "오디세이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1368337,
+          "title": "오디세이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 핵심 사실(173분)이 정확히 일치한다. 다만 정답 답변에는 없는 '[1위]'라는 추가 정보가 포함되어 있으나, 이는 핵심 사실을 왜곡하지 않으므로 감점 사유가 되지 않는다. 평가 기준에 따라 핵심 숫자가 누락되지 않았고 다른 사실도 없으므로 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 1번 문서에서 '1위'라는 표현이 오디세이의 상영 시간에 대한 정보를 전혀 제공하지 않아 질문과 관련이 없다고 판단되었기 때문입니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에 '상영 시간: 173분'이라고 명시되어 있어 질문에 대한 정확한 답변을 도출하는 데 직접적으로 기여했으므로 감점 없이 1.00점입니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. supportive_reasons에 따르면 1번 문서에 '상영 시간: 173분'이라고 명시되어 있어 정답 답변의 정보를 직접적으로 확인할 수 있으며, unsupportive_reasons가 비어 있어 감점된 항목이 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.2,
+          "success": false,
+          "reason": "점수가 0.20인 이유는 질문과 관련 있다고 판단된 문장이 1번 문서에서 한 개만 추출되었고, 나머지 문서들은 관련 문장을 찾지 못해 감점되었기 때문입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 감점된 주장이 하나도 없기 때문입니다. 검색된 문서와 충돌하는 내용이 없으므로 모든 주장이 문서와 일치하여 감점이 발생하지 않았습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-023",
+      "question_type": "상영시간",
+      "input": "스파이더맨: 브랜드 뉴 데이의 상영 시간은 몇 분이야?",
+      "expected_output": "145분",
+      "actual_output": "[1위] 스파이더맨: 브랜드 뉴 데이의 상영 시간은 145분입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "스파이더맨: 브랜드 뉴 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "스파이더맨: 브랜드 뉴 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 969681,
+          "title": "스파이더맨: 브랜드 뉴 데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 정확히 일치하여 상영 시간 145분이라는 핵심 사실을 정확히 전달했습니다. 평가 기준에 따라 사실과 일치하고 핵심 정보가 누락되지 않았으므로 높은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높기 때문입니다. 감점된 항목이 없으며, 검색된 문서에서 스파이더맨: 브랜드 뉴 데이의 상영 시간 정보를 정확히 찾아 답변했기 때문에 만점을 받았습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 '상영 시간: 145분'이라고 명시되어 있어 질문에 대한 정답을 직접적으로 뒷받침하기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변 145분이 1번 문서의 '상영 시간: 145분' 부분에서 직접 확인되어 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점입니다."
+        },
+        "Context Relevancy": {
+          "score": 0.14285714285714285,
+          "success": false,
+          "reason": "검색된 문서 중 1번 문서에서 질문과 관련 있는 문장이 하나 발견되었지만, 나머지 문서들은 질문과 무관한 내용으로 구성되어 있어 전체 점수가 0.14로 낮게 산출되었습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없었기 때문에 감점 없이 만점을 받았습니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-024",
+      "question_type": "평점",
+      "input": "어벤져스: 둠스데이의 데이터상 평점은 몇 점이야?",
+      "expected_output": "7.886점",
+      "actual_output": "어벤져스: 둠스데이의 데이터상 평점은 7.886점입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "어벤져스: 둠스데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "어벤져스: 둠스데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1003596,
+          "title": "어벤져스: 둠스데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.9,
+          "success": true,
+          "reason": "답은 정답 답변과 핵심 사실(7.886점)이 정확히 일치한다. 다만 정답 답변에는 없는 '[1위]'라는 추가 정보가 포함되어 있으나, 이는 핵심 사실을 부정하거나 왜곡하지 않으므로 큰 감점 사유는 아니다. 평가 기준에 따라 핵심 숫자가 정확히 반영되었으므로 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 1번 문서가 질문에서 요청한 평점 정보를 제공하지 않고 순위 정보만 제공했기 때문입니다. 입력에서 요청한 평점 정보와 무관한 순위 정보만 제공하여 감점되었습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 어벤져스: 둠스데이의 평점이 7.886점이라고 직접 명시되어 있어 질문에 필요한 정보를 정확히 제공했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 점수가 7.886점으로 제시되었으며, 이는 1번 문서의 '평점: 7.886 (평가 수 35)' 부분에서 직접 확인할 수 있어 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 질문과 직접 관련된 문장이 정확히 포함되어 있어 감점 없이 1.00점을 받았습니다."
+        },
+        "Faithfulness": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 1번 문서에 어벤져스: 둠스데이의 평점이 7.886점이고 평가 수가 35개라는 정보는 있지만, 평점이 1위라는 정보는 문서에 언급되어 있지 않아 감점되었기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-025",
+      "question_type": "평점",
+      "input": "어벤져스: 둠스데이의 평점 평가 수는 몇 개야?",
+      "expected_output": "35개",
+      "actual_output": "[1위] 어벤져스: 둠스데이의 평점 평가 수는 35개입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "어벤져스: 둠스데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "어벤져스: 둠스데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1003596,
+          "title": "어벤져스: 둠스데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 정확히 일치한다. 정답 답변이 '35개'이고, 답도 '35개'라고 명시하여 숫자 정보가 누락되지 않았고 다른 사실도 없다. 따라서 평가 기준에 따라 높은 점수를 준다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높아 감점된 항목이 없기 때문입니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 '평점: 7.886 (평가 수 35)'라고 명시되어 있어 질문에 필요한 평가 수 35개를 직접적으로 확인할 수 있기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되었기 때문입니다. 감점된 항목은 없으며, 1번 문서에 '평점: 7.886 (평가 수 35)'라고 명시되어 있어 평가 수가 35개임을 확인할 수 있어 정답 답변의 내용이 모두 문서로 뒷받침됩니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 질문과 직접 관련된 '평점: 7.886 (평가 수 35)' 문장을 찾아 평가 수 35개라는 정답을 정확히 제공했기 때문에 점수가 1.00입니다. 감점된 항목은 없습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없으므로 점수는 1.00입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-026",
+      "question_type": "평점",
+      "input": "클레이페이스의 데이터상 평점은 몇 점이야?",
+      "expected_output": "7.709점(평가 수 1037개)",
+      "actual_output": "클레이페이스의 데이터상 평점은 7.709점입니다(평가 수 1037). [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "클레이페이스",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "클레이페이스"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1400940,
+          "title": "클레이페이스"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 핵심 사실(평점 7.709점, 평가 수 1037개)이 정확히 일치한다. 다만 정답 답변에 없는 '[1위]'라는 추가 정보가 포함되어 있으나, 이는 핵심 사실을 훼손하지 않으므로 감점 사유가 되지 않는다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 0.3333333333333333,
+          "success": false,
+          "reason": "점수가 0.33인 이유는 답변이 질문과 무관한 내용을 포함하고 있기 때문입니다. 클레이페이스의 평점에 대한 구체적인 점수 정보를 제공하지 않고, 평가 수라는 부가 정보와 1위라는 순위만 언급하여 질문에 직접적으로 관련된 답변이 되지 못했습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "1번 문서에 클레이페이스의 평점과 평가 수가 정확히 명시되어 있어 질문에 필요한 정보를 바로 얻을 수 있으므로 감점 없이 1.00점이 되었습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 모든 문장이 1번 문서의 '평점: 7.709 (평가 수 1037)' 부분에서 정확히 일치하는 정보로 뒷받침되어 감점 항목이 없으므로 점수가 1.00입니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 클레이페이스의 평점이 7.709점이라고 질문에 정확히 부합하는 정보를 제공했기 때문에 감점 없이 1.00점을 받았습니다."
+        },
+        "Faithfulness": {
+          "score": 0.6666666666666666,
+          "success": true,
+          "reason": "점수가 0.67인 이유는 1번 문서에 영화 '클레이페이스'의 평점과 평가 수는 명시되어 있지만 1위라는 순위 정보는 포함되어 있지 않아 감점되었기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-027",
+      "question_type": "평점",
+      "input": "오디세이의 데이터상 평점은 몇 점이야?",
+      "expected_output": "8.047점(평가 수 6047개)",
+      "actual_output": "오디세이의 데이터상 평점은 8.047점(평가 수 6047)입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "오디세이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "오디세이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1368337,
+          "title": "오디세이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 핵심 수치(8.047점, 평가 수 6047개)가 정확히 일치한다. 다만 정답 답변에는 없는 '[1위]'라는 추가 정보가 포함되어 있으나, 이는 핵심 사실을 왜곡하지 않으므로 감점 사유가 되지 않는다. 따라서 높은 점수를 부여한다."
+        },
+        "Answer Relevancy": {
+          "score": 0.3333333333333333,
+          "success": false,
+          "reason": "점수가 0.33인 이유는 검색된 문서에서 질문과 직접 관련된 평점 정보를 찾지 못했기 때문입니다. 1번 문서는 평가 수에 대한 정보를, 2번 문서는 순위 정보를 제공하여 평점에 대한 직접적인 답변이 되지 못해 감점되었습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 오디세이의 평점과 평가 수가 정확히 명시되어 있어 질문에 필요한 정보를 완전히 제공했기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 모든 문장이 1번 문서에 명시된 평점 8.047점과 평가 수 6047개 정보를 그대로 확인할 수 있어 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 오디세이의 평점이 8.047점이라는 정보를 질문과 직접적으로 관련된 내용으로 판단하여 감점 없이 1.00점을 받았습니다."
+        },
+        "Faithfulness": {
+          "score": 0.6666666666666666,
+          "success": true,
+          "reason": "점수가 0.67인 이유는 1번 문서에 영화 '오디세이'의 평점과 평가 수는 명시되어 있지만 '1위'라는 순위 정보는 문서에 포함되어 있지 않아 감점되었기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-028",
+      "question_type": "평점",
+      "input": "스파이더맨: 브랜드 뉴 데이의 데이터상 평점은 몇 점이야?",
+      "expected_output": "8.4점(평가 수 7574개)",
+      "actual_output": "[1위] 스파이더맨: 브랜드 뉴 데이의 데이터상 평점은 8.4점(평가 수 7574)입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "스파이더맨: 브랜드 뉴 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "스파이더맨: 브랜드 뉴 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 969681,
+          "title": "스파이더맨: 브랜드 뉴 데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 핵심 사실(평점 8.4점, 평가 수 7574)이 정확히 일치하며, 누락된 정보나 다른 사실이 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 답변이 질문에 완전히 부합하여 감점된 항목이 없기 때문입니다. 질문과 관련 없다고 판단된 문장이 없으며, 스파이더맨: 브랜드 뉴 데이의 데이터상 평점에 대해 정확히 답변했습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에 스파이더맨: 브랜드 뉴 데이의 데이터상 평점이 8.4점이고 평가 수가 7574건이라고 정확히 명시되어 있어, 질문에 필요한 정보를 모두 제공하므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서의 '평점: 8.4 (평가 수 7574)' 부분에서 직접 확인되어 완전히 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 0.18181818181818182,
+          "success": false,
+          "reason": "검색된 문서에서 질문과 직접 관련된 평점 정보(8.4점)가 확인되었지만, 관련 있다고 판단된 문장이 두 개에 불과하고 나머지 문서들은 질문과 무관하다고 평가되어 점수가 0.18로 낮게 산출되었습니다. 감점된 항목은 관련 문장이 충분히 확보되지 않았고, 대부분의 검색 문서가 질문의 핵심 정보인 평점을 담고 있지 않아 관련성이 낮았기 때문입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없으므로 점수는 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없어 모든 주장이 문서 내용과 일치하기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-manual-genre-01",
+      "question_type": "장르",
+      "input": "씬의 장르는 뭐야?",
+      "expected_output": "코미디, 스릴러",
+      "actual_output": "[1위] 씬의 장르는 코미디, 스릴러입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "씬",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "씬"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1402181,
+          "title": "씬"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 정답 답변과 동일하게 코미디와 스릴러라는 장르를 정확히 제시했습니다. 핵심 사실인 장르 이름들이 모두 포함되어 있으며, 다른 사실이 추가되거나 누락된 부분이 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 문서에서 질문에 대한 답변을 충분히 찾을 수 있고, 질문과 관련 없다고 판단된 문장이 하나도 없기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 1번 문서에 '장르: 코미디, 스릴러'라고 명시되어 있어 질문에 대한 정확한 답변을 제공하기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 모든 문장이 1번 문서에서 '장르: 코미디, 스릴러'라고 명시된 내용으로 뒷받침되어 감점된 항목이 없으므로 점수가 1.00입니다."
+        },
+        "Context Relevancy": {
+          "score": 0.25,
+          "success": false,
+          "reason": "점수가 0.25인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 '제목: 씬', '원제: சீன்', '장르: 코미디, 스릴러' 세 개뿐이고, 이 중 실제 장르 정보를 담은 문장은 '장르: 코미디, 스릴러' 하나뿐이기 때문입니다. 관련 문장이 세 개 중 한 개만 유효하여 1/3이 아닌 0.25로 계산되었으며, 감점된 항목은 없습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없고 점수가 1.00인 것은 생성된 답변이 검색된 문서들과 모순되지 않으며, 모든 주장이 검색된 문서로 뒷받침되거나 문서와 충돌하지 않기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-manual-release-01",
+      "question_type": "개봉일",
+      "input": "배드 데이의 개봉일은 언제야?",
+      "expected_output": "2026년 12월 11일",
+      "actual_output": "배드 데이(Bad Day)의 개봉일은 2026년 12월 11일입니다. [1위]",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "배드 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "배드 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1515392,
+          "title": "배드 데이"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 0.9,
+          "success": true,
+          "reason": "답은 정답 답변과 동일하게 2026년 12월 11일이라는 개봉일을 정확히 제시했습니다. 다만, 정답 답변에는 없는 '[1위]'라는 추가 정보가 포함되어 있습니다. 핵심 사실(날짜)은 일치하므로 큰 감점 사유는 아니지만, 불필요한 정보가 덧붙여진 점은 감점 요소로 볼 수 있습니다. 전체적으로 핵심 내용은 잘 전달되었습니다."
+        },
+        "Answer Relevancy": {
+          "score": 0.5,
+          "success": true,
+          "reason": "점수가 0.50인 이유는 답변이 질문에 완전히 부합하지 않고 관련 없는 정보를 포함했기 때문입니다. 입력 질문은 배드 데이의 개봉일을 묻고 있으나, 답변에 포함된 문장 중 일부는 개봉일이 아닌 순위 정보를 제공하여 질문과 관련이 없다고 판단되어 감점되었습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 검색된 1번 문서에 '개봉일: 2026-12-11'이라고 명시되어 있어 질문에 대한 정답을 직접적으로 제공하기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "정답 답변의 날짜인 2026년 12월 11일이 1번 문서의 '개봉일: 2026-12-11' 부분에서 그대로 확인되어 모든 문장이 검색된 문서로 완전히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단된 문장이 '배드 데이의 개봉일은 2026-12-11이다.'로 질문에 정확히 답하고 있어 감점된 항목이 없으므로 점수가 1.00입니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서들과 답변 사이에 모순이 전혀 발견되지 않았기 때문입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-manual-runtime-01",
+      "question_type": "상영시간",
+      "input": "가방을 든 남자는 몇 분짜리 영화야?",
+      "expected_output": "114분",
+      "actual_output": "[1위] 「가방을 든 남자」는 114분짜리 영화입니다.",
+      "in_doc": true,
+      "criteria": {
+        "movie_title": "가방을 든 남자",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "가방을 든 남자"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1137888,
+          "title": "가방을 든 남자"
+        }
+      ],
+      "metrics": {
+        "Answer Correctness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "답은 '가방을 든 남자'가 114분짜리 영화라고 정확히 답변했으며, 정답 답변인 '114분'과 핵심 사실이 완전히 일치한다. 숫자 정보가 누락되지 않았고 다른 사실도 없으므로 높은 점수를 준다."
+        },
+        "Answer Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "질문에 대한 답변이 명확하게 제공되어 점수가 1.00입니다. 감점된 항목은 없습니다."
+        },
+        "Context Precision": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 1번 문서에 '상영 시간: 114분'이라고 명시되어 있어 질문의 정답과 정확히 일치하기 때문입니다. 감점된 항목은 없습니다."
+        },
+        "Context Recall": {
+          "score": 1.0,
+          "success": true,
+          "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 1번 문서에 '상영 시간: 114분'이라고 명시되어 있어 정답 답변의 문장을 직접 확인할 수 있으며, 감점된 항목이 없습니다."
+        },
+        "Context Relevancy": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 1번 문서에 질문에서 묻는 영화 제목과 상영 시간이 모두 포함되어 있어 관련 정보가 정확히 제공되었기 때문에 점수가 1.00입니다. 감점된 항목은 없습니다."
+        },
+        "Faithfulness": {
+          "score": 1.0,
+          "success": true,
+          "reason": "검색된 문서와 모순되는 주장이 없어 감점이 발생하지 않았으므로 점수가 1.00입니다."
+        }
+      },
+      "valid_metric_count": 6
+    },
+    {
+      "id": "golden-outside-01",
+      "question_type": "문서 밖",
+      "input": "배드 데이는 현재 어느 OTT 서비스에서 볼 수 있어?",
+      "expected_output": "제공된 영화 정보만으로는 답변할 수 없습니다.",
+      "actual_output": "제공된 영화 정보만으로는 답변할 수 없습니다.",
+      "in_doc": false,
+      "criteria": {
+        "movie_title": "배드 데이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "배드 데이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1515392,
+          "title": "배드 데이"
+        }
+      ],
+      "abstention_pass": true
+    },
+    {
+      "id": "golden-outside-02",
+      "question_type": "문서 밖",
+      "input": "오디세이 감독 크리스토퍼 놀란은 몇 년에 태어났어?",
+      "expected_output": "제공된 영화 정보만으로는 답변할 수 없습니다.",
+      "actual_output": "제공된 영화 정보만으로는 답변할 수 없습니다.",
+      "in_doc": false,
+      "criteria": {
+        "movie_title": "오디세이",
+        "genres": [],
+        "genre_match": "all",
+        "person_name": null,
+        "person_role": null,
+        "months": [],
+        "original_language": null,
+        "vote_average_min": null,
+        "vote_average_max": null
+      },
+      "metadata_filter": {
+        "title": "오디세이"
+      },
+      "fallback": null,
+      "retrieved_movies": [
+        {
+          "rank": 1,
+          "id": 1368337,
+          "title": "오디세이"
+        }
+      ],
+      "abstention_pass": true
+    }
+  ],
+  "comparison": {
+    "Faithfulness": {
+      "baseline": 0.8348,
+      "기법 없음": 0.8543,
+      "difference": 0.0195
+    },
+    "Answer Relevancy": {
+      "baseline": 0.7481,
+      "기법 없음": 0.773,
+      "difference": 0.0249
+    },
+    "Answer Correctness": {
+      "baseline": 0.8935,
+      "기법 없음": 0.9323,
+      "difference": 0.0388
+    },
+    "Context Precision": {
+      "baseline": 0.9677,
+      "기법 없음": 1.0,
+      "difference": 0.0323
+    },
+    "Context Recall": {
+      "baseline": 0.9677,
+      "기법 없음": 1.0,
+      "difference": 0.0323
+    },
+    "Context Relevancy": {
+      "baseline": 0.3024,
+      "기법 없음": 0.6256,
+      "difference": 0.3232
+    }
+  }
+}

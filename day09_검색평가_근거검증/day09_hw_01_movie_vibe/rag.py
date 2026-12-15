@@ -85,3 +85,23 @@ def answer_movie_question_with_metadata(question: str) -> str:
 
     search_results = search_movies_with_metadata(question, k=3)["results"]
     return answer_with_evidence(question, search_results)
+
+
+def answer_movie_question_with_selected_config(question: str) -> dict:
+    """선택한 검색 설정으로 찾은 영화와 근거 답변을 함께 돌려줍니다."""
+    from search_configs import SELECTED_SEARCH_CONFIG, search_movies_by_config
+
+    search = search_movies_by_config(
+        question,
+        SELECTED_SEARCH_CONFIG,
+        k=3,
+    )
+    return {
+        "config_name": search["config_name"],
+        "criteria": search["criteria"],
+        "name_match": search["name_match"],
+        "metadata_filter": search["metadata_filter"],
+        "fallback": search["fallback"],
+        "retrieved_movies": search["results"],
+        "answer": answer_with_evidence(question, search["results"]),
+    }

@@ -290,8 +290,8 @@ def _build_where(
     return {"$and": conditions}
 
 
-def search_movies_with_metadata(question: str, k: int = 3) -> dict:
-    """질문 조건을 metadata 필터로 바꾸고 그 안에서 의미 검색합니다."""
+def build_metadata_search_scope(question: str) -> dict:
+    """질문의 metadata 조건과 필터를 만들고 검색에 재사용할 범위를 돌려줍니다."""
     documents = load_movie_documents()
     criteria = _extract_criteria(question, documents)
     genres, months, language = _valid_criteria(criteria, documents)
@@ -315,12 +315,24 @@ def search_movies_with_metadata(question: str, k: int = 3) -> dict:
         language,
         person_aliases,
     )
+    return {
+        "criteria": criteria.model_dump(),
+        "name_match": name_match,
+        "metadata_filter": metadata_filter,
+    }
+
+
+def search_movies_with_metadata(question: str, k: int = 3) -> dict:
+    """질문 조건을 metadata 필터로 바꾸고 그 안에서 의미 검색합니다."""
+    scope = build_metadata_search_scope(question)
+    criteria = scope["criteria"]
+    metadata_filter = scope["metadata_filter"]
     results = search_movies(question, k=k, metadata_filter=metadata_filter)
     fallback = None
     applied_filter = metadata_filter
     if metadata_filter is not None and not results:
-        if criteria.movie_title:
-            title_filter = {"title": criteria.movie_title}
+        if criteria["movie_title"]:
+            title_filter = {"title": criteria["movie_title"]}
             results = search_movies(question, k=k, metadata_filter=title_filter)
             applied_filter = title_filter
             fallback = "조건 조합에 맞는 영화가 없어 제목 조건만 적용했습니다."
@@ -330,8 +342,8 @@ def search_movies_with_metadata(question: str, k: int = 3) -> dict:
             fallback = "조건에 맞는 영화가 없어 필터를 풀고 의미 검색했습니다."
 
     return {
-        "criteria": criteria.model_dump(),
-        "name_match": name_match,
+        "criteria": scope["criteria"],
+        "name_match": scope["name_match"],
         "metadata_filter": applied_filter,
         "fallback": fallback,
         "results": results,

@@ -1,0 +1,49 @@
+<div id="jev-metric-heatmap" data-visualize-await-ready role="img" aria-label="베이스라인과 검색 설정별 Jev 6지표 평균 히트맵"></div>
+<script type="module">
+import * as Plot from "https://persistent.oaistatic.com/plugins/visualize/charts/1.13.7/plot.js"
+
+const host = document.getElementById("jev-metric-heatmap")
+const rows = [
+  {metric:"Faithfulness",config:"베이스라인",score:0.9264},
+  {metric:"Faithfulness",config:"기법 없음",score:0.9348},
+  {metric:"Faithfulness",config:"하이브리드만",score:0.9309},
+  {metric:"Faithfulness",config:"리랭킹만",score:0.9264},
+  {metric:"Faithfulness",config:"둘 다",score:0.9327},
+  {metric:"Answer Relevancy",config:"베이스라인",score:0.7805},
+  {metric:"Answer Relevancy",config:"기법 없음",score:0.8420},
+  {metric:"Answer Relevancy",config:"하이브리드만",score:0.8483},
+  {metric:"Answer Relevancy",config:"리랭킹만",score:0.7905},
+  {metric:"Answer Relevancy",config:"둘 다",score:0.8222},
+  {metric:"Answer Correctness",config:"베이스라인",score:0.8248},
+  {metric:"Answer Correctness",config:"기법 없음",score:0.8858},
+  {metric:"Answer Correctness",config:"하이브리드만",score:0.8632},
+  {metric:"Answer Correctness",config:"리랭킹만",score:0.8887},
+  {metric:"Answer Correctness",config:"둘 다",score:0.8803},
+  {metric:"Context Precision",config:"베이스라인",score:0.8649},
+  {metric:"Context Precision",config:"기법 없음",score:0.9501},
+  {metric:"Context Precision",config:"하이브리드만",score:0.9500},
+  {metric:"Context Precision",config:"리랭킹만",score:0.9508},
+  {metric:"Context Precision",config:"둘 다",score:0.9521},
+  {metric:"Context Recall",config:"베이스라인",score:0.9262},
+  {metric:"Context Recall",config:"기법 없음",score:0.9795},
+  {metric:"Context Recall",config:"하이브리드만",score:0.9753},
+  {metric:"Context Recall",config:"리랭킹만",score:0.9803},
+  {metric:"Context Recall",config:"둘 다",score:0.9801},
+  {metric:"Context Relevancy",config:"베이스라인",score:0.2222},
+  {metric:"Context Relevancy",config:"기법 없음",score:0.4874},
+  {metric:"Context Relevancy",config:"하이브리드만",score:0.5028},
+  {metric:"Context Relevancy",config:"리랭킹만",score:0.4864},
+  {metric:"Context Relevancy",config:"둘 다",score:0.4851}
+]
+
+Plot.mount(host, {
+  title: "Jev 6지표 평균 · 베이스라인과 검색 설정",
+  color: {type: "linear", domain: [0, 1], legend: true},
+  x: {label: null, domain: ["베이스라인", "기법 없음", "하이브리드만", "리랭킹만", "둘 다"]},
+  y: {label: null, domain: ["Faithfulness", "Answer Relevancy", "Answer Correctness", "Context Precision", "Context Recall", "Context Relevancy"]},
+  marks: [
+    Plot.cell(rows, {x: "config", y: "metric", fill: "score", inset: 1, tip: true}),
+    Plot.text(rows, {x: "config", y: "metric", text: d => d.score.toFixed(2)})
+  ]
+})
+</script>
