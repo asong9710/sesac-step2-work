@@ -9,6 +9,7 @@ from langchain_core.documents import Document
 
 HERE = Path(__file__).resolve().parent
 MOVIES_PATH = HERE / "data" / "movies_2026.jsonl"
+DOCUMENTS_PATH = HERE / "outputs" / "movies_2026_documents.jsonl"
 HANGUL_PATTERN = re.compile(r"[가-힣]")
 ENGLISH_PATTERN = re.compile(r"[A-Za-z]")
 
@@ -67,6 +68,17 @@ def load_movie_documents() -> list[Document]:
     return documents
 
 
+def save_movie_documents(documents: list[Document]) -> None:
+    """Document 목록을 다음 단계에서 다시 읽을 수 있도록 JSONL로 저장합니다."""
+    with DOCUMENTS_PATH.open("w", encoding="utf-8") as output_file:
+        for document in documents:
+            row = {
+                "page_content": document.page_content,
+                "metadata": document.metadata,
+            }
+            output_file.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 def _has_only_english_names(movie: dict) -> bool:
     names = movie["directors"] + movie["cast"]
     return bool(names) and all(
@@ -77,7 +89,10 @@ def _has_only_english_names(movie: dict) -> bool:
 
 def main() -> None:
     documents = load_movie_documents()
+    save_movie_documents(documents)
+    print(f"영화 수: {len(documents)}")
     print(f"Document 수: {len(documents)}")
+    print(f"결과 파일: {DOCUMENTS_PATH}")
 
     with MOVIES_PATH.open(encoding="utf-8") as movies_file:
         movies = [json.loads(line) for line in movies_file]
