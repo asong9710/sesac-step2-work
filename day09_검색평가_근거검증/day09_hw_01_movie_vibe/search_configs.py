@@ -1,16 +1,47 @@
 """6단계 metadata 필터를 공통으로 쓰는 네 가지 검색 설정."""
 
+from functools import lru_cache
+
 from langchain_core.documents import Document
 
 from hybrid_search import search_movies_hybrid
 from metadata_search import build_metadata_search_scope
 from rerank import rerank_documents
-from vector_store import search_movies
+from vector_store import load_movie_documents, search_movies
 
 
 CONFIG_NAMES = ("기법 없음", "하이브리드만", "리랭킹만", "둘 다")
 SELECTED_SEARCH_CONFIG = "기법 없음"
 RERANK_CANDIDATE_K = 10
+CARD_METADATA_FIELDS = (
+    "poster_path",
+    "release_date",
+    "genres",
+    "runtime",
+    "vote_average",
+    "vote_count",
+)
+
+
+@lru_cache(maxsize=1)
+def _load_movie_card_metadata() -> dict[str, dict]:
+    """영화 ID별 카드 표시 metadata를 한 번 읽어 재사용합니다."""
+    return {
+        str(document.metadata["id"]): {
+            field: document.metadata[field]
+            for field in CARD_METADATA_FIELDS
+        }
+        for document in load_movie_documents()
+    }
+
+
+def _add_card_metadata(results: list[dict]) -> list[dict]:
+    """검색 결과에 화면에서 쓸 포스터와 영화 정보를 보탭니다."""
+    metadata_by_id = _load_movie_card_metadata()
+    return [
+        {**result, **metadata_by_id.get(str(result["id"]), {})}
+        for result in results
+    ]
 
 
 def _as_documents(results: list[dict]) -> list[Document]:
@@ -77,5 +108,5 @@ def search_movies_by_config(
         "name_match": scope["name_match"],
         "metadata_filter": applied_filter,
         "fallback": fallback,
-        "results": results,
+        "results": _add_card_metadata(results),
     }
