@@ -133,7 +133,8 @@ def days_until(target_date: str) -> str:
     year, month, day = (int(part) for part in text.split("-"))
     if not 1 <= month <= 12 or not 1 <= day <= calendar.monthrange(year, month)[1]:
         return f"{text}은 존재하지 않는 날짜입니다. 날짜 확인이 필요합니다."
-    left = (date(year, month, day) - date.today()).days
+    today = datetime.now(SEOUL_TIMEZONE).date()
+    left = (date(year, month, day) - today).days
     if left < 0:
         return f"{text}은 이미 지난 날짜입니다."
     return f"오늘부터 {text}까지 {left}일 남았습니다."

@@ -1,6 +1,7 @@
 """YouTube 영상 검색과 상세 조회 LangChain 도구입니다."""
 
 import re
+from datetime import datetime
 from pathlib import Path
 
 import requests
@@ -58,6 +59,14 @@ class VideoSearchInput(BaseModel):
     """YouTube 영상 검색에 사용할 검색어입니다."""
 
     query: str = Field(description="찾을 영상의 주제나 검색어")
+    published_after: datetime | None = Field(
+        default=None,
+        description="게시 시각 범위 시작(RFC 3339 날짜·시각, 예: 2026-12-14T00:00:00+09:00)",
+    )
+    published_before: datetime | None = Field(
+        default=None,
+        description="게시 시각 범위 끝(RFC 3339 날짜·시각, 예: 2026-12-20T23:59:59.999999+09:00)",
+    )
 
 
 class VideoDetailsInput(BaseModel):
@@ -67,15 +76,37 @@ class VideoDetailsInput(BaseModel):
 
 
 @tool(args_schema=VideoSearchInput)
-def search_youtube_videos(query: str) -> str:
-    """YouTube에서 영상 검색. 제목, 채널, 영상 ID, 주소가 필요할 때 사용합니다."""
+def search_youtube_videos(
+    query: str,
+    published_after: datetime | None = None,
+    published_before: datetime | None = None,
+) -> str:
+    """YouTube에서 영상 검색. 날짜 범위가 있으면 게시 시각을 함께 필터링합니다."""
     search_query = query.strip()
     if not search_query:
         return "검색어가 비어 있습니다. 찾을 영상의 주제를 입력합니다."
+    if (published_after is None) != (published_before is None):
+        return "게시 기간을 검색하려면 시작 시각과 끝 시각을 모두 지정합니다."
+    if published_after and published_before:
+        if published_after.tzinfo is None or published_before.tzinfo is None:
+            return "게시 기간은 시간대가 포함된 RFC 3339 날짜·시각으로 지정합니다."
+        if published_after > published_before:
+            return "게시 기간의 시작 시각은 끝 시각보다 앞서야 합니다."
+
+    params = {
+        "part": "snippet",
+        "type": "video",
+        "q": search_query,
+        "maxResults": 5,
+    }
+    if published_after:
+        params["publishedAfter"] = published_after.isoformat()
+    if published_before:
+        params["publishedBefore"] = published_before.isoformat()
 
     data = _get(
         "search",
-        {"part": "snippet", "type": "video", "q": search_query, "maxResults": 5},
+        params,
     )
     if isinstance(data, str):
         return data
@@ -92,6 +123,7 @@ def search_youtube_videos(query: str) -> str:
             results.append(
                 f"제목: {snippet.get('title', '제목 없음')}\n"
                 f"채널: {snippet.get('channelTitle', '채널명 없음')}\n"
+                f"게시 시각: {snippet.get('publishedAt', '정보 없음')}\n"
                 f"영상 ID: {video_id}\n"
                 f"주소: https://www.youtube.com/watch?v={video_id}"
             )
@@ -145,5 +177,5 @@ def _format_duration(value: str) -> str:
     return " ".join(parts)
 
 
-search_youtube_videos.handle_validation_error = "검색어를 문자열로 입력합니다."
+search_youtube_videos.handle_validation_error = "검색어는 문자열로, 게시 시각은 시간대가 포함된 RFC 3339 형식으로 입력합니다."
 get_youtube_video_details.handle_validation_error = "영상 ID를 문자열로 입력합니다."
