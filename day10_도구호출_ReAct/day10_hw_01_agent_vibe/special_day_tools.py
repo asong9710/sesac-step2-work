@@ -2,8 +2,9 @@
 
 import calendar
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 from dotenv import dotenv_values
@@ -13,6 +14,13 @@ from pydantic import BaseModel, Field
 
 API_URL = "https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService"
 TIMEOUT_SECONDS = 10
+SEOUL_TIMEZONE = ZoneInfo("Asia/Seoul")
+
+
+@tool
+def get_today_date() -> str:
+    """오늘 날짜를 YYYY-MM-DD 형식으로 알려줍니다. 오늘, 이번 달, 다음 달처럼 상대 날짜를 해석할 때 사용합니다."""
+    return datetime.now(SEOUL_TIMEZONE).date().isoformat()
 
 
 def _service_key() -> str | None:
