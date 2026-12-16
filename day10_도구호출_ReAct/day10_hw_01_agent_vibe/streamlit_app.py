@@ -1,62 +1,177 @@
-"""Streamlit 대화 화면 기본 예시: Solar 와 대화합니다. 6단계에서 답을 만드는 자리에 4단계 에이전트를 연결합니다.
-
-이 폴더에서 실행합니다: uv run python -m streamlit run streamlit_app.py
-"""
-
-import os
-from pathlib import Path
+"""Streamlit 대화 화면: 일정 에이전트의 답과 영상 검색 결과를 보여 줍니다."""
 
 import streamlit as st
-from dotenv import dotenv_values
-from langchain_upstage import ChatUpstage
 
-HERE = Path(__file__).resolve().parent  # 이 과제 폴더. 실행한 위치가 아니라 이 파일 위치를 기준으로 삼습니다
-for folder in (HERE.parents[2], HERE.parents[1], HERE.parent, HERE):  # 저장소 맨 위, 내작업, 10일차 폴더, 과제 폴더의 .env 를 차례로 읽습니다
-    if (folder / ".env").exists():
-        for key, value in dotenv_values(folder / ".env").items():
-            if value:  # 빈 값은 건너뛰어, 같은 키는 가까운 폴더의 값이 남습니다
-                os.environ[key] = value
-
-SYSTEM_PROMPT = "너는 취업 준비생의 일정과 공부를 돕는 도우미다. 한국어로 두세 문장으로 답한다."
+from agent import create_schedule_agent
 
 
-@st.cache_resource  # 앱이 켜져 있는 동안 한 번만 실행해 모델을 다시 만들지 않습니다
-def load_llm():
-    """대화에 쓸 Solar 모델을 만듭니다."""
-    return ChatUpstage(model="solar-mini-4-5",                # 답을 만들 채팅 모델 이름
-                       base_url="https://api.upstage.ai/v1")  # 수업에서 쓰는 주소
+@st.cache_resource
+def load_agent():
+    """앱이 켜져 있는 동안 같은 에이전트를 재사용합니다."""
+    return create_schedule_agent()
 
 
 def make_reply(messages):
-    """지난 대화와 마지막 질문을 받아 답 글을 돌려줍니다."""
-    # TODO 6단계: 아래 두 줄 대신 4단계 에이전트를 부릅니다. 앞 대화는 에이전트가 돌려준 메시지 목록을 대화 기록으로 두었다가 다음 질문과 함께 넘겨 잇습니다
-    # 답에 나온 영상을 st.video 로 띄우고 사용한 도구를 보이려면 답 말풍선을 그리는 곳과 대화 기록 저장도 함께 고칩니다
-    history = [("system", SYSTEM_PROMPT)] + [(m["role"], m["content"]) for m in messages]  # 시스템 지시 뒤에 지난 대화를 잇습니다
-    return load_llm().invoke(history).content  # Solar 의 답 글
+    """대화 기록을 에이전트에 보내고, 반환된 전체 메시지를 돌려줍니다."""
+    result = load_agent().invoke({"messages": messages})
+    return result["messages"]
 
 
-st.set_page_config(page_title="내 일정과 공부 도우미",  # 브라우저 탭에 보이는 제목
-                   page_icon=":material/event:")      # 브라우저 탭에 보이는 아이콘
-st.title("내 일정과 공부 도우미")  # 화면 맨 위 제목
-st.caption("지금은 Solar 가 도구 없이 답합니다. 6단계에서 에이전트를 연결하면 공휴일, 할 일, 유튜브 영상을 찾아 답합니다.")
+def _message_text(message):
+    """LangChain 메시지의 텍스트 내용을 화면용 문자열로 만듭니다."""
+    content = getattr(message, "content", "")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(
+            block.get("text", "")
+            for block in content
+            if isinstance(block, dict) and block.get("text")
+        )
+    return str(content) if content else ""
 
-if "messages" not in st.session_state:  # 처음 열 때만 빈 대화 기록을 만듭니다
-    st.session_state.messages = []  # 대화 기록. role 은 user 또는 assistant 입니다
 
-with st.chat_message("assistant"):  # 말풍선을 쓰는 쪽. assistant 는 답, user 는 질문입니다
+def _tool_details(messages):
+    """에이전트가 호출한 도구의 이름, 인자, 결과를 모읍니다."""
+    details = []
+    for message in messages:
+        for call in getattr(message, "tool_calls", []) or []:
+            name = call.get("name")
+            if name:
+                details.append(
+                    {
+                        "name": name,
+                        "args": call.get("args", {}),
+                        "result": "",
+                    }
+                )
+
+        if getattr(message, "type", None) == "tool":
+            name = getattr(message, "name", None)
+            if not name:
+                continue
+            matching = next(
+                (tool for tool in details if tool["name"] == name and not tool["result"]),
+                None,
+            )
+            if matching is None:
+                matching = {"name": name, "args": {}, "result": ""}
+                details.append(matching)
+            matching["result"] = _message_text(message)
+    return details
+
+
+def _youtube_videos(messages):
+    """YouTube 검색 도구 결과에서 화면에 표시할 영상 최대 3개를 뽑습니다."""
+    videos = []
+    for message in messages:
+        if getattr(message, "type", None) != "tool":
+            continue
+        if getattr(message, "name", None) != "search_youtube_videos":
+            continue
+
+        content = getattr(message, "content", "")
+        if not isinstance(content, str):
+            continue
+
+        for block in content.split("\n\n"):
+            video = {}
+            for line in block.splitlines():
+                label, separator, value = line.partition(":")
+                if not separator:
+                    continue
+                if label in {"제목", "채널", "주소"}:
+                    video[label] = value.strip()
+            if video.get("주소", "").startswith("https://www.youtube.com/watch?v="):
+                videos.append(
+                    {
+                        "title": video.get("제목", "제목 없음"),
+                        "channel": video.get("채널", "채널명 없음"),
+                        "url": video["주소"],
+                    }
+                )
+                if len(videos) == 3:
+                    return videos
+    return videos
+
+
+def _show_assistant_message(message):
+    """답변, 영상 목록, 접을 수 있는 도구 내역을 표시합니다."""
+    st.markdown(message["content"])
+
+    for video in message.get("videos", []):
+        st.write(f"**{video['title']}**")
+        st.caption(f"채널: {video['channel']}")
+        st.video(video["url"])
+
+    tools = message.get("tools", [])
+    if tools:
+        with st.expander(f"사용한 도구 ({len(tools)})"):
+            for tool in tools:
+                if isinstance(tool, str):
+                    st.write(f"- `{tool}`")
+                    continue
+                st.write(f"**{tool['name']}**")
+                st.write("인자:", tool["args"])
+                if tool["result"]:
+                    st.write("결과:")
+                    st.text(tool["result"])
+
+
+st.set_page_config(page_title="내 일정과 공부 도우미", page_icon=":material/event:")
+st.title("내 일정과 공부 도우미")
+st.caption("공휴일, 할 일, 공부 영상을 물어보세요.")
+
+if "agent_messages" not in st.session_state:
+    st.session_state.agent_messages = []
+if "display_messages" not in st.session_state:
+    st.session_state.display_messages = []
+
+with st.chat_message("assistant"):
     st.markdown("공휴일, 할 일, 공부할 영상을 물으면 답합니다.")
 
-for message in st.session_state.messages:  # 화면이 다시 그려질 때 지난 대화를 다시 보입니다
+for message in st.session_state.display_messages:
     with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+        if message["role"] == "assistant":
+            _show_assistant_message(message)
+        else:
+            st.markdown(message["content"])
 
-question = st.chat_input("예: 이번 달 공휴일에 볼 면접 준비 영상 하나 찾아 줘")  # 입력 칸에 흐리게 보이는 안내 글
+question = st.chat_input("예: 이번 달 공휴일에 볼 면접 준비 영상 하나 찾아 줘")
 if question:
-    st.session_state.messages.append({"role": "user", "content": question})  # 질문을 대화 기록에 더합니다
+    st.session_state.display_messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
-        st.markdown(question)  # 질문 말풍선
+        st.markdown(question)
+
+    previous_count = len(st.session_state.agent_messages)
+    request_messages = [
+        *st.session_state.agent_messages,
+        {"role": "user", "content": question},
+    ]
+
     with st.chat_message("assistant"):
-        with st.spinner("답을 만들고 있습니다"):  # 답을 기다리는 동안 도는 표시
-            reply = make_reply(st.session_state.messages)
-        st.markdown(reply)  # 답 말풍선
-    st.session_state.messages.append({"role": "assistant", "content": reply})  # 답도 기록에 더해 다음 화면에 다시 보입니다
+        with st.spinner("답을 만들고 있습니다"):
+            all_messages = make_reply(request_messages)
+
+        new_messages = all_messages[previous_count:]
+        st.session_state.agent_messages = all_messages
+
+        answer = ""
+        for message in reversed(new_messages):
+            if getattr(message, "type", None) == "ai" and not getattr(message, "tool_calls", []):
+                answer = _message_text(message)
+                break
+        if not answer:
+            for message in reversed(new_messages):
+                if getattr(message, "type", None) == "ai":
+                    answer = _message_text(message)
+                    break
+
+        display_message = {
+            "role": "assistant",
+            "content": answer,
+            "videos": _youtube_videos(new_messages),
+            "tools": _tool_details(new_messages),
+        }
+        _show_assistant_message(display_message)
+        st.session_state.display_messages.append(display_message)
