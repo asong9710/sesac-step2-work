@@ -61,6 +61,14 @@ def _require_session(connection: sqlite3.Connection, thread_id: str) -> sqlite3.
     return session
 
 
+def get_session_info(thread_id: str) -> dict:
+    """세션 목록에 저장한 회사, 직무, 면접관, 만든 때를 반환합니다."""
+    with closing(_connect()) as connection:
+        _create_sessions_table(connection)
+        session = _require_session(connection, thread_id)
+        return dict(session)
+
+
 def run_session(
     thread_id: str,
     message: str,
@@ -121,13 +129,34 @@ def get_session_state(thread_id: str) -> dict:
     return _read_states([thread_id])[thread_id]
 
 
-def list_sessions() -> list[dict]:
-    """목록 테이블과 체크포인터 State를 합쳐 세션 진행 상황을 반환합니다."""
+def list_sessions(
+    search: str = "",
+    page: int = 1,
+    page_size: int = 10,
+) -> tuple[list[dict], int]:
+    """검색어와 페이지에 맞는 세션 및 전체 개수를 반환합니다."""
+    page = max(1, page)
+    page_size = max(1, page_size)
+    search = search.strip()
+    where = ""
+    parameters: tuple = ()
+    if search:
+        escaped_search = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        pattern = f"%{escaped_search}%"
+        where = "WHERE company LIKE ? ESCAPE '\\' OR job LIKE ? ESCAPE '\\'"
+        parameters = (pattern, pattern)
+
     with closing(_connect()) as connection:
         _create_sessions_table(connection)
+        total = connection.execute(
+            f"SELECT COUNT(*) FROM sessions {where}", parameters
+        ).fetchone()[0]
         rows = connection.execute(
-            """SELECT thread_id, company, job, interviewer, created_at
-               FROM sessions ORDER BY created_at DESC, thread_id"""
+            f"""SELECT thread_id, company, job, interviewer, created_at
+                FROM sessions {where}
+                ORDER BY created_at DESC, thread_id
+                LIMIT ? OFFSET ?""",
+            (*parameters, page_size, (page - 1) * page_size),
         ).fetchall()
 
     states = _read_states([row[0] for row in rows])
@@ -147,4 +176,4 @@ def list_sessions() -> list[dict]:
                 "total_score": sum(scores),
             }
         )
-    return sessions
+    return sessions, total

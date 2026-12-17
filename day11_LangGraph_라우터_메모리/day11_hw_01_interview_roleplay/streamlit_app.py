@@ -4,11 +4,19 @@
 """
 
 import os
+from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
 from dotenv import dotenv_values
-from langchain_upstage import ChatUpstage
+
+from session_store import (
+    create_session,
+    get_session_info,
+    get_session_state,
+    list_sessions,
+    run_session,
+)
 
 HERE = Path(__file__).resolve().parent  # 이 과제 폴더. 실행한 위치가 아니라 이 파일 위치를 기준으로 삼습니다
 
@@ -26,53 +34,159 @@ def load_env():
 
 load_env()
 
-SYSTEM_PROMPT = "너는 신입 지원자를 면접하는 면접관이다. 한 번에 질문 하나만 하고, 지원자가 답하면 짧게 반응한 뒤 다음 질문을 한다. 한국어로 두세 문장으로 답한다."
+def _reset_session_page() -> None:
+    """검색어가 바뀌면 첫 페이지부터 보입니다."""
+    st.session_state["session_page"] = 1
 
 
-@st.cache_resource  # 앱이 켜져 있는 동안 한 번만 실행해 모델을 다시 만들지 않습니다
-def load_llm():
-    """대화에 쓸 Solar 모델을 만듭니다."""
-    return ChatUpstage(model="solar-mini-4-5",                # 답을 만들 채팅 모델 이름
-                       base_url="https://api.upstage.ai/v1")  # 수업에서 쓰는 주소
+def _set_session_page(page: int) -> None:
+    """세션 목록 페이지를 바꿉니다."""
+    st.session_state["session_page"] = page
 
 
-def make_reply(messages):
-    """대화 기록을 받아 면접관의 답을 돌려줍니다."""
-    # TODO 5단계: 아래 두 줄 대신 4단계의 체크포인터를 단 그래프를 부릅니다. 고른 세션의 thread_id 는 st.session_state 에 둡니다. 지난 대화와 회사, 직무, 면접관, 라운드, 점수는 그 thread_id 로 체크포인터에서 불러오므로 마지막 말만 그래프에 넘깁니다
-    history = [("system", SYSTEM_PROMPT)] + [(m["role"], m["content"]) for m in messages]  # 시스템 지시 뒤에 지난 대화를 잇습니다
-    return load_llm().invoke(history).content  # Solar 의 답 글
+def _format_created_at(value: str) -> str:
+    """UTC 저장 시각을 기기 현지 시각으로 짧게 표시합니다."""
+    try:
+        return datetime.fromisoformat(value).astimezone().strftime("%m/%d %H:%M")
+    except ValueError:
+        return value
+
+
+def _message_role_and_content(message) -> tuple[str, str]:
+    """LangChain 대화 메시지를 화면의 말풍선 역할과 글로 바꿉니다."""
+    if isinstance(message, dict):
+        role = message.get("role", "assistant")
+        content = message.get("content", "")
+    else:
+        role = "user" if getattr(message, "type", "") == "human" else "assistant"
+        content = getattr(message, "content", str(message))
+    return ("user" if role in ("user", "human") else "assistant"), str(content)
 
 
 st.set_page_config(page_title="면접 롤플레잉",      # 브라우저 탭에 보이는 제목
                    page_icon=":material/record_voice_over:")  # 브라우저 탭에 보이는 아이콘
 st.title("면접 롤플레잉")  # 화면 맨 위 제목
-st.caption("지금은 Solar 가 그래프 없이 답합니다. 라운드와 점수를 세지 않고, 브라우저를 새로 고치면 대화가 사라집니다.")
+st.caption("회사와 직무를 정하고 면접을 연습해 보세요.")
 
 missing = [name for name in ("UPSTAGE_API_KEY", "TIMELY_API_KEY") if not os.getenv(name)]  # 값을 화면에 보이지 않고 있는지만 확인합니다
 if missing:  # TIMELY_API_KEY 는 Jev 분류 노드를 연결하면 씁니다
     st.warning(f"저장소 맨 위 .env 에 {', '.join(missing)} 를 적고 앱을 다시 켭니다.")
     st.stop()
 
-# TODO 5단계: 사이드바(st.sidebar)에 회사와 직무 입력, 새 세션을 여는 "새 세션" 버튼, 세션 목록을 둡니다. 세션 목록은 checkpoint.db 의 세션 목록 테이블(thread_id, 회사, 직무, 면접관, 만든 때)에서 읽고, 라운드는 각 세션의 저장된 상태에서 읽어 "회사 · 직무 · 면접관 · 라운드 n/5 · 만든 때" 로 보입니다
+if "selected_thread_id" not in st.session_state:
+    st.session_state["selected_thread_id"] = None
+if "session_page" not in st.session_state:
+    st.session_state["session_page"] = 1
+if "session_search" not in st.session_state:
+    st.session_state["session_search"] = ""
 
-if "messages" not in st.session_state:  # 처음 열 때만 빈 대화 기록을 만듭니다
-    st.session_state.messages = []  # 대화 기록. role 은 user 또는 assistant 입니다
+page_size = 10
+with st.sidebar:
+    st.header("면접 세션")
+    company = st.text_input("회사", key="new_session_company", placeholder="예: 당근")
+    job = st.text_input("직무", key="new_session_job", placeholder="예: 백엔드 개발자")
+    if st.button("+ 새 면접", type="primary", width="stretch"):
+        try:
+            st.session_state["selected_thread_id"] = create_session(company, job)
+            st.session_state["session_search"] = ""
+            st.session_state["session_page"] = 1
+        except ValueError as error:
+            st.error(str(error))
 
-with st.chat_message("assistant"):  # 말풍선을 쓰는 쪽. assistant 는 면접관, user 는 나입니다
-    st.markdown("연습할 회사와 직무를 말하고, 기술, 인성, 압박 면접관 가운데 하나를 골라 말하면 면접을 시작합니다.")
+    st.divider()
+    st.text_input(
+        "세션 검색",
+        placeholder="회사 또는 직무 검색",
+        key="session_search",
+        on_change=_reset_session_page,
+    )
+    page = st.session_state["session_page"]
+    sessions, total_sessions = list_sessions(
+        search=st.session_state["session_search"],
+        page=page,
+        page_size=page_size,
+    )
+    total_pages = max(1, (total_sessions + page_size - 1) // page_size)
+    if page > total_pages:
+        page = total_pages
+        st.session_state["session_page"] = page
+        sessions, total_sessions = list_sessions(
+            search=st.session_state["session_search"],
+            page=page,
+            page_size=page_size,
+        )
 
-# TODO 5단계: 목록에서 세션을 고르면 체크포인터에 저장된 그 세션의 메시지로 지난 대화를 다시 그립니다
-for message in st.session_state.messages:  # 화면이 다시 그려질 때 지난 대화를 다시 보입니다
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+    st.caption(f"세션 {total_sessions}개")
+    if not sessions:
+        empty_message = (
+            "검색 결과가 없습니다."
+            if st.session_state["session_search"].strip()
+            else "아직 만든 세션이 없습니다."
+        )
+        st.caption(empty_message)
+    else:
+        for session in sessions:
+            thread_id = session["thread_id"]
+            selected = thread_id == st.session_state["selected_thread_id"]
+            if st.button(
+                f"{session['company']} · {session['job']}",
+                key=f"select_session_{thread_id}",
+                type="primary" if selected else "secondary",
+                width="stretch",
+            ):
+                st.session_state["selected_thread_id"] = thread_id
+            interviewer = session["interviewer"] or "면접관 미선택"
+            scores = " · ".join(str(score) for score in session["scores"]) or "점수 없음"
+            st.caption(
+                f"{interviewer} · {session['round']}/5라운드 · "
+                f"{session['total_score']}/25점 · {scores} · "
+                f"{_format_created_at(session['created_at'])}"
+            )
 
-question = st.chat_input("예: ○○ 회사 △△ 직무로 압박 면접 시작해 줘")  # 입력 칸에 흐리게 보이는 안내 글
-if question:
-    st.session_state.messages.append({"role": "user", "content": question})  # 내 말을 대화 기록에 더합니다
-    with st.chat_message("user"):
-        st.markdown(question)  # 내 말 말풍선
-    with st.chat_message("assistant"):
-        with st.spinner("면접관이 답을 만들고 있습니다"):  # 답을 기다리는 동안 도는 표시
-            reply = make_reply(st.session_state.messages)
-        st.markdown(reply)  # 답 말풍선
-    st.session_state.messages.append({"role": "assistant", "content": reply})  # 답도 기록에 더해 다음 화면에 다시 보입니다
+    if total_pages > 1:
+        previous, page_label, following = st.columns([1, 2, 1])
+        previous.button(
+            "‹",
+            key="previous_session_page",
+            disabled=page <= 1,
+            on_click=_set_session_page,
+            args=(page - 1,),
+        )
+        page_label.caption(f"{page} / {total_pages} 페이지")
+        following.button(
+            "›",
+            key="next_session_page",
+            disabled=page >= total_pages,
+            on_click=_set_session_page,
+            args=(page + 1,),
+        )
+
+thread_id = st.session_state["selected_thread_id"]
+if thread_id:
+    session = get_session_info(thread_id)
+    state = get_session_state(thread_id)
+    st.subheader(f"{session['company']} · {session['job']}")
+    interviewer = state.get("interviewer") or session["interviewer"] or "면접관 미선택"
+    st.caption(f"{interviewer} 면접 · {_format_created_at(session['created_at'])} 시작")
+
+    scores = list(state.get("scores", []))
+    round_number = state.get("round", len(scores))
+    st.progress(
+        min(round_number / 5, 1.0),
+        text=f"라운드 {round_number}/5",
+    )
+    score_text = " · ".join(f"{index}라운드 {score}점" for index, score in enumerate(scores, start=1))
+    st.caption(f"라운드별 점수: {score_text or '아직 없음'} · 총점 {sum(scores)}/25점")
+
+    for message in state.get("messages", []):
+        role, content = _message_role_and_content(message)
+        with st.chat_message(role):
+            st.markdown(content)
+
+    question = st.chat_input("면접관을 고르거나 답변을 입력하세요")
+    if question:
+        with st.spinner("면접 그래프가 답변을 처리하고 있습니다"):
+            run_session(thread_id, question)
+        st.rerun()
+else:
+    st.info("새 면접을 만들거나 사이드바에서 세션을 선택해 주세요.")
