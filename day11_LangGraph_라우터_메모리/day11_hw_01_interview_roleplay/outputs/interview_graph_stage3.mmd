@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	\bc1c\d654\20\bd84\b958(발화 분류)
+	\ba74\c811\ad00\20\ace0\b974\ae30(면접관 고르기)
+	\b2f5\bcc0\20\c0c1\d0dc\20\d655\c778(답변 상태 확인)
+	\b2f5\bcc0\20\cc44\c810(답변 채점)
+	\c9c8\bb38\20\c0dd\c131(질문 생성)
+	\acb0\acfc\20\b9ac\d3ec\d2b8(결과 리포트)
+	\acb0\acfc\20\c870\d68c(결과 조회)
+	\c548\b0b4(안내)
+	\c7a1\b2f4\20\c751\b2f5(잡담 응답)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> \bc1c\d654\20\bd84\b958;
+	\b2f5\bcc0\20\c0c1\d0dc\20\d655\c778 -.-> \b2f5\bcc0\20\cc44\c810;
+	\b2f5\bcc0\20\c0c1\d0dc\20\d655\c778 -.-> \c548\b0b4;
+	\b2f5\bcc0\20\cc44\c810 -.-> \acb0\acfc\20\b9ac\d3ec\d2b8;
+	\b2f5\bcc0\20\cc44\c810 -.-> \c9c8\bb38\20\c0dd\c131;
+	\ba74\c811\ad00\20\ace0\b974\ae30 -.-> \c548\b0b4;
+	\ba74\c811\ad00\20\ace0\b974\ae30 -.-> \c9c8\bb38\20\c0dd\c131;
+	\bc1c\d654\20\bd84\b958 -.-> \acb0\acfc\20\c870\d68c;
+	\bc1c\d654\20\bd84\b958 -.-> \b2f5\bcc0\20\c0c1\d0dc\20\d655\c778;
+	\bc1c\d654\20\bd84\b958 -.-> \ba74\c811\ad00\20\ace0\b974\ae30;
+	\bc1c\d654\20\bd84\b958 -.-> \c7a1\b2f4\20\c751\b2f5;
+	\acb0\acfc\20\b9ac\d3ec\d2b8 --> __end__;
+	\acb0\acfc\20\c870\d68c --> __end__;
+	\c548\b0b4 --> __end__;
+	\c7a1\b2f4\20\c751\b2f5 --> __end__;
+	\c9c8\bb38\20\c0dd\c131 --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

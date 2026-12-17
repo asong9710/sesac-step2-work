@@ -1,4 +1,4 @@
-"""면접 롤플레잉 2단계: 발화 분류, 질문 생성, 답변 채점 그래프."""
+"""면접 롤플레잉 3단계: 라운드 분기와 결과 리포트 그래프."""
 
 import os
 from operator import add
@@ -35,6 +35,7 @@ class InterviewState(TypedDict):
     round: int
     scores: list[int]
     grade_feedback: list[dict[str, str | int]]
+    result_report: dict[str, int | list[str]] | None
     visited_nodes: Annotated[list[str], add]
 
 
@@ -56,6 +57,14 @@ class AnswerGrade(BaseModel):
     )
 
 
+class InterviewReport(BaseModel):
+    """다섯 라운드 결과의 요약."""
+
+    strengths: list[str] = Field(description="채점 기록에서 확인되는 지원자의 강점")
+    weaknesses: list[str] = Field(description="채점 기록에서 확인되는 보완점")
+    next_practice: list[str] = Field(description="다음에 연습할 구체적인 행동")
+
+
 def new_session_state() -> InterviewState:
     """잡담이나 새 면접 시작 전에 쓸 빈 세션 상태를 만듭니다."""
     return {
@@ -74,6 +83,7 @@ def new_session_state() -> InterviewState:
         "round": 0,
         "scores": [],
         "grade_feedback": [],
+        "result_report": None,
         "visited_nodes": [],
     }
 
@@ -140,6 +150,7 @@ def build_graph(jev: TypeSafeClassifier | None = None, solar: ChatUpstage | None
     solar_model = solar or make_solar()
     question_model = solar_model.with_structured_output(InterviewQuestion)
     grading_model = solar_model.with_structured_output(AnswerGrade)
+    report_model = solar_model.with_structured_output(InterviewReport)
 
     def classify_utterance(state: InterviewState) -> dict:
         result = classifier.invoke({"state": state["messages"][-1].content, "questions": REQUEST_KIND})
@@ -174,17 +185,16 @@ def build_graph(jev: TypeSafeClassifier | None = None, solar: ChatUpstage | None
         return "안내" if state["interviewer_status"] == "already_set" else "질문 생성"
 
     def route_after_answer_check(state: InterviewState) -> str:
-        current_round = state.get("round", len(state.get("scores", [])))
+        completed_answers = len(state.get("scores", []))
         can_score = bool(
             state.get("interviewer")
             and state.get("pending_question")
-            and current_round < 5
+            and completed_answers < 5
         )
         return "답변 채점" if can_score else "안내"
 
     def route_after_grading(state: InterviewState) -> str:
-        current_round = state.get("round", len(state.get("scores", [])))
-        return "결과 리포트" if current_round >= 5 else "질문 생성"
+        return "결과 리포트" if len(state.get("scores", [])) >= 5 else "질문 생성"
 
     def question_prompt(state: InterviewState, *, retry: bool = False) -> str:
         interviewer = state.get("interviewer") or "기술"
@@ -260,7 +270,7 @@ question 필드에 질문 문장 하나를 넣는다."""
             "인성": "구체적인 경험, 본인의 역할과 행동, 배운 점",
             "압박": "주장의 근거, 논리의 일관성, 한계에 대한 인식",
         }.get(interviewer, "질문에 대한 관련성, 구체성, 근거")
-        current_round = state.get("round", len(state.get("scores", []))) + 1
+        current_round = len(state.get("scores", [])) + 1
         result = grading_model.invoke(
             [
                 (
@@ -306,6 +316,93 @@ good_point와 improvement는 답변에서 확인되는 구체적인 내용으로
             "visited_nodes": ["답변 채점"],
         }
 
+    def format_report(report: dict[str, int | list[str]]) -> str:
+        strengths = "\n".join(f"- {item}" for item in report["strengths"])
+        weaknesses = "\n".join(f"- {item}" for item in report["weaknesses"])
+        next_practice = "\n".join(f"- {item}" for item in report["next_practice"])
+        return (
+            f"최종 결과: {report['total_score']}/25\n\n"
+            f"강점\n{strengths}\n\n"
+            f"약점\n{weaknesses}\n\n"
+            f"다음에 연습할 것\n{next_practice}"
+        )
+
+    def create_report(state: InterviewState) -> dict:
+        scores = list(state.get("scores", []))
+        feedback = state.get("grade_feedback", [])
+        total_score = sum(scores)
+        if state.get("result_report"):
+            report = state["result_report"]
+        else:
+            records = "\n\n".join(
+                f"라운드 {item['round']} ({item.get('question_type', '주질문')})\n"
+                f"질문: {item['question']}\n"
+                f"답변: {item['answer']}\n"
+                f"점수: {scores[index]}/5\n"
+                f"잘한 점: {item['good_point']}\n"
+                f"고칠 점: {item['improvement']}"
+                for index, item in enumerate(feedback)
+            )
+            result = report_model.invoke(
+                [
+                    (
+                        "system",
+                        "너는 면접 결과를 종합하는 코치다. 전달된 다섯 라운드 채점 기록만 근거로 강점, 약점, 다음에 연습할 것을 한국어로 작성한다. 기록에 없는 회사 내부 정보나 역량을 추측하지 않는다. 같은 내용의 반복을 줄이고, 다음 연습은 실행할 수 있는 행동으로 쓴다.",
+                    ),
+                    (
+                        "human",
+                        f"지원 회사: {state.get('company') or '미정'}\n"
+                        f"지원 직무: {state.get('job') or '미정'}\n"
+                        f"채점 기록:\n{records}",
+                    ),
+                ]
+            )
+            report = {
+                "total_score": total_score,
+                **result.model_dump(),
+            }
+        return {
+            "result_report": report,
+            "messages": [("assistant", format_report(report))],
+            "visited_nodes": ["결과 리포트"],
+        }
+
+    def lookup_result(state: InterviewState) -> dict:
+        report = state.get("result_report")
+        if report:
+            reply = format_report(report)
+        else:
+            scores = state.get("scores", [])
+            if scores:
+                reply = (
+                    f"진행 상황: {len(scores)}/5라운드\n"
+                    f"현재 점수: {', '.join(str(score) for score in scores)}\n"
+                    f"누적 점수: {sum(scores)}/25"
+                )
+            else:
+                reply = "아직 채점된 답변이 없습니다. 면접관을 선택해 면접을 시작해 주세요."
+        return {
+            "messages": [("assistant", reply)],
+            "visited_nodes": ["결과 조회"],
+        }
+
+    def guide(state: InterviewState) -> dict:
+        completed_answers = len(state.get("scores", []))
+        if state.get("kind") == "면접관 선택" and state.get("interviewer_status") == "already_set":
+            reply = "이 세션의 면접관은 이미 정해져 있어 변경할 수 없습니다. 다른 면접관으로 연습하려면 새 세션을 열어 주세요."
+        elif state.get("kind") == "면접 답변" and completed_answers >= 5:
+            reply = "이 면접은 5라운드까지 완료했습니다. 결과 리포트를 확인하거나 새 세션을 시작해 주세요."
+        elif not state.get("interviewer"):
+            reply = "먼저 회사와 직무를 정하고 기술, 인성, 압박 면접관 가운데 하나를 선택해 주세요."
+        elif not state.get("pending_question"):
+            reply = "현재 답변을 채점할 대기 중인 질문이 없습니다. 면접관을 선택해 면접을 시작해 주세요."
+        else:
+            reply = "현재 답변을 채점할 수 없습니다. 대기 중인 질문에 답해 주세요."
+        return {
+            "messages": [("assistant", reply)],
+            "visited_nodes": ["안내"],
+        }
+
     def placeholder(name: str):
         def run(_: InterviewState) -> dict:
             return {"visited_nodes": [name]}
@@ -319,7 +416,10 @@ good_point와 improvement는 답변에서 확인되는 구체적인 내용으로
     builder.add_node("답변 상태 확인", placeholder("답변 상태 확인"))
     builder.add_node("답변 채점", grade_answer)
     builder.add_node("질문 생성", generate_question)
-    for name in ("결과 조회", "잡담 응답", "안내", "결과 리포트"):
+    builder.add_node("결과 리포트", create_report)
+    builder.add_node("결과 조회", lookup_result)
+    builder.add_node("안내", guide)
+    for name in ("잡담 응답",):
         builder.add_node(name, placeholder(name))
 
     builder.add_edge(START, "발화 분류")
@@ -355,7 +455,7 @@ good_point와 improvement는 답변에서 확인되는 구체적인 내용으로
 
 if __name__ == "__main__":
     graph = build_graph()
-    output = HERE / "outputs" / "interview_graph_stage2.mmd"
+    output = HERE / "outputs" / "interview_graph_stage3.mmd"
     output.parent.mkdir(exist_ok=True)
     output.write_text(graph.get_graph().draw_mermaid(), encoding="utf-8")
     print(f"그래프 구조도 저장: {output}")

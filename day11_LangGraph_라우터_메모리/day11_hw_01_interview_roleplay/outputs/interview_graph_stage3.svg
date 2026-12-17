@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">면접 롤플레잉 3단계 그래프</title>
+  <desc id="desc">발화 분류 뒤 면접관 선택, 답변 확인, 결과 조회, 잡담 응답으로 분기한다. 채점 후 1~4개면 질문을 만들고 5개면 결과 리포트를 만든다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#536b64"/></marker>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;fill:#183c34}
+      .bg{fill:#f6f7f1}.edge{fill:none;stroke:#536b64;stroke-width:2.4;marker-end:url(#arrow)}
+      .card{fill:#fff;stroke:#5c8b7c;stroke-width:2.2}.decision{fill:#fff6df;stroke:#b08c3e;stroke-width:2.2}
+      .terminal{fill:#244f43;stroke:#244f43;stroke-width:2}.title{font-size:32px;font-weight:750}
+      .subtitle{font-size:16px;fill:#536b64}.node-title{font-size:21px;font-weight:700}
+      .node-sub{font-size:14px;fill:#526b62}.label{font-size:14px;font-weight:650;paint-order:stroke;stroke:#f6f7f1;stroke-width:7;stroke-linejoin:round}
+      .terminal-text{font-size:17px;font-weight:700;fill:#fff}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="1120"/>
+  <text class="title" x="64" y="58">면접 롤플레잉 · 3단계 그래프</text>
+  <text class="subtitle" x="64" y="88">다섯 번째 채점 뒤 Solar 구조화 리포트를 만들고, 이후 결과 조회에서 저장된 리포트를 재사용합니다.</text>
+
+  <!-- 연결선 -->
+  <path class="edge" d="M800 145 V190"/>
+  <path class="edge" d="M700 270 V300 H180 V330"/>
+  <path class="edge" d="M750 270 V330"/>
+  <path class="edge" d="M850 270 V300 H1040 V330"/>
+  <path class="edge" d="M900 260 V285 H1400 V330"/>
+  <path class="edge" d="M180 410 V500"/>
+  <path class="edge" d="M720 370 H900 V535 H1040"/>
+  <path class="edge" d="M570 410 V500"/>
+  <path class="edge" d="M420 540 H325"/>
+  <path class="edge" d="M570 580 V730 H660 V790"/>
+  <path class="edge" d="M180 580 V930 H740 V965"/>
+  <path class="edge" d="M660 880 V930 H780 V965"/>
+  <path class="edge" d="M1040 410 V930 H820 V965"/>
+  <path class="edge" d="M1400 410 V900 H860 V965"/>
+  <path class="edge" d="M1040 615 V930 H840 V965"/>
+
+  <!-- 노드 -->
+  <g><rect class="terminal" x="695" y="100" width="210" height="45" rx="14"/><text class="terminal-text" x="800" y="129" text-anchor="middle">START</text></g>
+  <g><rect class="card" x="640" y="190" width="320" height="80" rx="14"/><text class="node-title" x="800" y="224" text-anchor="middle">발화 분류</text><text class="node-sub" x="800" y="250" text-anchor="middle">Jev · 답변 / 면접관 선택 / 결과 / 잡담</text></g>
+  <g><rect class="card" x="55" y="330" width="250" height="80" rx="14"/><text class="node-title" x="180" y="364" text-anchor="middle">면접관 고르기</text><text class="node-sub" x="180" y="390" text-anchor="middle">이미 정해졌으면 안내</text></g>
+  <g><rect class="decision" x="420" y="330" width="300" height="80" rx="14"/><text class="node-title" x="570" y="364" text-anchor="middle">답변 상태 확인</text><text class="node-sub" x="570" y="390" text-anchor="middle">대기 질문 · 점수 5개 미만</text></g>
+  <g><rect class="card" x="915" y="330" width="250" height="80" rx="14"/><text class="node-title" x="1040" y="364" text-anchor="middle">결과 조회</text><text class="node-sub" x="1040" y="390" text-anchor="middle">진행 현황 또는 저장된 리포트</text></g>
+  <g><rect class="card" x="1275" y="330" width="250" height="80" rx="14"/><text class="node-title" x="1400" y="364" text-anchor="middle">잡담 응답</text><text class="node-sub" x="1400" y="390" text-anchor="middle">세션 정보를 유지</text></g>
+  <g><rect class="card" x="55" y="500" width="250" height="80" rx="14"/><text class="node-title" x="180" y="534" text-anchor="middle">질문 생성</text><text class="node-sub" x="180" y="560" text-anchor="middle">회사 · 직무 · 면접관에 맞춤</text></g>
+  <g><rect class="card" x="420" y="500" width="300" height="80" rx="14"/><text class="node-title" x="570" y="534" text-anchor="middle">답변 채점</text><text class="node-sub" x="570" y="560" text-anchor="middle">점수 · 잘한 점 · 고칠 점 저장</text></g>
+  <g><rect class="card" x="915" y="535" width="250" height="80" rx="14"/><text class="node-title" x="1040" y="569" text-anchor="middle">안내</text><text class="node-sub" x="1040" y="595" text-anchor="middle">시작 전 · 완료 후 · 변경 요청</text></g>
+  <g><rect class="card" x="495" y="790" width="330" height="90" rx="14"/><text class="node-title" x="660" y="826" text-anchor="middle">결과 리포트</text><text class="node-sub" x="660" y="854" text-anchor="middle">코드 총점 + Solar 강점 · 약점 · 다음 연습</text></g>
+  <g><rect class="terminal" x="695" y="965" width="210" height="48" rx="14"/><text class="terminal-text" x="800" y="996" text-anchor="middle">END</text></g>
+
+  <!-- 경로 라벨 -->
+  <text class="label" x="410" y="292" text-anchor="middle">면접관 선택</text>
+  <text class="label" x="748" y="318" text-anchor="middle">면접 답변</text>
+  <text class="label" x="954" y="292" text-anchor="middle">결과 확인</text>
+  <text class="label" x="1190" y="280" text-anchor="middle">잡담</text>
+  <text class="label" x="180" y="465" text-anchor="middle">처음 선택</text>
+  <text class="label" x="830" y="358" text-anchor="middle">채점 불가</text>
+  <text class="label" x="570" y="465" text-anchor="middle">채점 가능</text>
+  <text class="label" x="370" y="526" text-anchor="middle">채점 기록 1~4개</text>
+  <text class="label" x="618" y="715" text-anchor="middle">채점 기록 5개</text>
+  <text class="subtitle" x="64" y="1070">완료 후 추가 답변은 채점하지 않습니다. 잡담과 결과 조회는 진행 중인 세션의 회사·직무·면접관·대기 질문을 보존합니다.</text>
+</svg>
