@@ -65,12 +65,12 @@ class InterviewReport(BaseModel):
     next_practice: list[str] = Field(description="다음에 연습할 구체적인 행동")
 
 
-def new_session_state() -> InterviewState:
+def new_session_state(company: str | None = None, job: str | None = None) -> InterviewState:
     """잡담이나 새 면접 시작 전에 쓸 빈 세션 상태를 만듭니다."""
     return {
         "messages": [],
-        "company": None,
-        "job": None,
+        "company": company,
+        "job": job,
         "kind": "",
         "kind_probabilities": {},
         "interviewer": None,
@@ -144,7 +144,11 @@ def _normalized_question(question: str) -> str:
     return re.sub(r"[\W_]", "", normalized, flags=re.UNICODE)
 
 
-def build_graph(jev: TypeSafeClassifier | None = None, solar: ChatUpstage | None = None):
+def build_graph(
+    jev: TypeSafeClassifier | None = None,
+    solar: ChatUpstage | None = None,
+    checkpointer=None,
+):
     """분류, 질문 생성, 답변 채점 노드로 면접 그래프를 만듭니다."""
     classifier = jev or make_jev()
     solar_model = solar or make_solar()
@@ -450,7 +454,7 @@ good_point와 improvement는 답변에서 확인되는 구체적인 내용으로
     )
     for name in ("결과 조회", "잡담 응답", "안내", "결과 리포트"):
         builder.add_edge(name, END)
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 if __name__ == "__main__":
