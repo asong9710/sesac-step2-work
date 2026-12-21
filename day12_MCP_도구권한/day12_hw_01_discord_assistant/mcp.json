@@ -1,3 +1,15 @@
 {
-  "mcpServers": {}
+  "mcpServers": {
+    "assistant": {
+      "command": "uv",
+      "args": ["run", "python", "assistant_server.py"]
+    },
+    "discord": {
+      "command": "npx",
+      "args": ["-y", "@pasympa/discord-mcp@2.7.1"],
+      "env": {
+        "DISCORD_MCP_TOOLSETS": "discovery,messages"
+      }
+    }
+  }
 }
