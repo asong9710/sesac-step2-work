@@ -8,7 +8,6 @@ from datetime import date
 from pathlib import Path
 
 import requests
-from dotenv import dotenv_values
 from fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
@@ -17,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 TODO_DB = Path(os.environ.get("TODO_DB_PATH", ROOT / "todos.db"))
 TODAY = None
 SPCDE_URL = "https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService"
-DATA_KEY = dotenv_values(ROOT.parents[2] / ".env").get("DATA_GO_KR_KEY")
+DATA_KEY = os.environ.get("DATA_GO_KR_KEY")
 
 mcp = FastMCP("assistant")
 
