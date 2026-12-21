@@ -1,0 +1,18 @@
+# 파이썬과 주피터가 저절로 만드는 파일
+__pycache__/
+.ipynb_checkpoints/
+
+# Mac 이 저절로 만드는 파일
+.DS_Store
+
+# API 키를 적는 파일(GitHub 에 올리지 않음)
+.env
+
+# 노트북이 만드는 대화 기록, MCP 서버 기록, 수업용 사본, 메모 폴더
+checkpoint.db
+mcp_server.log
+data/class_applications.json
+data/hw_applications.json
+checkpoint.db-wal
+checkpoint.db-shm
+notes/
